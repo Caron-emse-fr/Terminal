@@ -18,6 +18,7 @@ SYSTEME_FICHIERS = {
             "Damian": {
                 "coeus.jpg": file_system.coeus_jpg,
                 "notes.txt": file_system.notes_txt,
+                "readme.md": file_system.readme_md,
                 "Secret": {
                     "secrets.txt": file_system.secrets_txt,
                 }
@@ -80,7 +81,7 @@ def func_ver(args):
     Kernel type : COEUS v.3.1
     Kernel build : 2003-11-26
     Proprietary software - All rights reserved
-    Copyright (c) 1998-2005 Titanus Corporation. 
+    Copyright (c) 1998-2003 Titanus Corporation. 
     """)
 
 def func_dir(args):
@@ -155,6 +156,7 @@ COMMANDS = {
 }
 
 ## Affichage dans le terminal
+
 def terminal_formating(art):
     time.sleep(0.5)
     print(f"{VERT}BIOS v4.02 - Initialisation de la mémoire...", flush=True)
@@ -173,7 +175,7 @@ def terminal_formating(art):
         time.sleep(0.25)
     print("\n")
     slow_print(f"COEUS (version 3.1)", delay=0.03)
-    slow_print(f"(c) 1998-2005 Titanus Corporation. All rights reserved.",delay=0.03)
+    slow_print(f"(c) 1998-2003 Titanus Corporation. All rights reserved.",delay=0.03)
     print("\n")
     slow_print(f"{JAUNE}Tapez 'help' pour obtenir la liste des commandes disponibles.{VERT}", delay=0.03)
     print("\n")
