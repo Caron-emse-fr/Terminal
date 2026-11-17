@@ -151,6 +151,11 @@ def terminal_formating(art):
         print(ligne, flush=True)
         time.sleep(0.25)
     print("\n")
+    slow_print(f"COEUS (version 3.1)", delay=0.03)
+    slow_print(f"(c) 1998-2005 Titanus Corporation. All rights reserved.",delay=0.03)
+    print("\n")
+    slow_print(f"{JAUNE}Tapez 'help' pour obtenir la liste des commandes disponibles.{VERT}", delay=0.03)
+    print("\n")
     slow_print(get_prompt(), delay=0.06)
 
 ascii_art = rf"""{VERT}
