@@ -3,6 +3,7 @@
 ## Imports
 import time
 import random
+import file_system
 
 ## Couleurs 
 VERT = "\033[92m"
@@ -15,9 +16,10 @@ SYSTEME_FICHIERS = {
     "C:": {
         "Users": {
             "Damian": {
-                "notes.txt": "Ceci est un fichier de notes.",
+                "coeus.jpg": file_system.coeus_jpg,
+                "notes.txt": file_system.notes_txt,
                 "Secret": {
-                    "projet_coeus.txt": "ACCÈS RESTREINT - Protocole Titanus activé."
+                    "secrets.txt": file_system.secrets_txt,
                 }
             }
         }
@@ -73,7 +75,8 @@ def func_quit(args):
 
 def func_ver(args):
     """Affiche la version du système."""
-    print("""Bios version 4.02
+    print(f"""
+    Bios version 4.02
     Kernel type : COEUS v.3.1
     Kernel build : 2003-11-26
     Proprietary software - All rights reserved
@@ -114,14 +117,32 @@ def func_read(args):
         print(f"{JAUNE}Usage : read <fichier>{VERT}")
         return
 
-    fichier = args[0]
+    nom_fichier = args[0]
     dossier = obtenir_dossier_courant()
-    if fichier in dossier and isinstance(dossier[fichier], str):
-        print(f"\n--- {fichier} ---")
-        print(dossier[fichier])
-        print("-" * (len(fichier) + 8) + "\n")
+
+    if nom_fichier in dossier and isinstance(dossier[nom_fichier], tuple):
+        donnees = dossier[nom_fichier]  # Le tuple : ("texte", True, "mdp") ou ("texte", False)
+        contenu = donnees[0]
+        est_protege = donnees[1]
+
+        if not est_protege:
+            print(f"\n--- {nom_fichier} ---")
+            print(contenu)
+            print("-" * (len(nom_fichier) + 8) + "\n")
+        else:
+            bon_mdp = donnees[2]
+            mot_de_passe = input(f"{JAUNE}Ce fichier est protégé. Veuillez entrer le mot de passe : {VERT}").strip()
+            
+            if mot_de_passe == bon_mdp:
+                print(f"\n--- {nom_fichier} ---")
+                print(contenu)
+                print("-" * (len(nom_fichier) + 8) + "\n")
+                donnees = (contenu, False)  # Déprotéger le fichier après lecture
+                dossier[nom_fichier] = donnees 
+            else:
+                print(f"{ROUGE}Mot de passe incorrect. Accès refusé.{VERT}")
     else:
-        print(f"{ROUGE}Impossible de lire le fichier '{fichier}'.{VERT}")
+        print(f"{ROUGE}Impossible de lire le fichier '{nom_fichier}'.{VERT}")
 
 COMMANDS = {
     "help": func_help,
@@ -155,6 +176,10 @@ def terminal_formating(art):
     slow_print(f"(c) 1998-2005 Titanus Corporation. All rights reserved.",delay=0.03)
     print("\n")
     slow_print(f"{JAUNE}Tapez 'help' pour obtenir la liste des commandes disponibles.{VERT}", delay=0.03)
+    print("\n")
+    slow_print(rf"{ROUGE} /!\ ATTENTION : Ceci est une version expérimentale de test du noyau COEUS. Certaines fonctionnalités peuvent ne pas fonctionner. Certains fonctionnalités sont volontairement désactivées pour des raisons de sécurités. Aucune modification du systeme n'est sauvegardé, veuillez a noter tout mot de passe ou information sur votre système externe a celui ci. /!\ {VERT}", delay=0.02)
+    print("\n")
+    slow_print(f"{ROUGE} Si vous n'êtes pas un employé de Titanus Corporation, veuillez quitter immédiatement ce terminal et supprimez ce systeme de votre machine impérativement, sous peine de vous exposer à des conséquences légales graves. {VERT}", delay=0.02)
     print("\n")
     slow_print(get_prompt(), delay=0.06)
 
