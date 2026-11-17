@@ -1,26 +1,35 @@
-### Version 0.0.1
+### Version 0.0.0
 ## Imports
+
 import time
+
 ## Code 
 
 VERT = "\033[92m"
+ROUGE = "\033[91m"
+JAUNE = "\033[93m"
 RESET = "\033[0m"
 
-def func_help():
-    print("Aide :")
-    print("- help : Affiche cette aide")
-    print("- test : Exécute un test")
+## Fonctions
 
-def terminal_functions(code):
-    if code == "help":
-        func_help()
-    elif code == "test":
-        print("Test exécuté avec succès !")
-    elif code== "quit":
-        print(f"Sortie du terminal...{RESET}")
-        exit(1)
-    else:
-        print("ERREUR : Fonction non valide")
+def func_help(args):
+    print(f"""Aide :
+    - help : Affiche cette aide"
+    - test : Exécute un test
+    - quit : Quitte le terminal""")
+
+def func_test(args):
+    print("Test exécuté avec succès !")
+
+def func_quit(args):
+    print(f"Sortie du terminal...{RESET}")
+    exit(1)
+
+COMMANDS = {
+    "help": func_help,
+    "test": func_test,
+    "quit": func_quit
+}
 
 terminal_entry = 'C:\\Users\\Damian>'
 
@@ -53,6 +62,15 @@ print(ascii_art)
 
 terminal_formating()
 while True:
-    code=input().strip().lower()
-    terminal_functions(code)
+    saisie = input().strip()
+    if saisie == "":
+        terminal_formating()
+        continue
+    commandes = saisie.split()
+    code = commandes[0]
+    arguments = commandes[1:]
+    if code in COMMANDS:
+        COMMANDS[code](arguments)
+    else:
+        print(f"{ROUGE}ERREUR : '{code}' n'est pas reconnu comme une commande interne.{VERT}")
     print(terminal_entry,end='',flush=True)
