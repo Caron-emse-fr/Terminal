@@ -1,46 +1,157 @@
-### Version 0.0.0
+### Version 0.0.3
+
 ## Imports
-
 import time
+import random
 
-## Code 
-
+## Couleurs 
 VERT = "\033[92m"
 ROUGE = "\033[91m"
 JAUNE = "\033[93m"
-RESET = "\033[0m"
+BLANC = "\033[0m"
 
-## Fonctions
+## Systeme Fichier (placé avant l'affichage pour que get_prompt() fonctionne dès le début)
+SYSTEME_FICHIERS = {
+    "C:": {
+        "Users": {
+            "Damian": {
+                "notes.txt": "Ceci est un fichier de notes.",
+                "Secret": {
+                    "projet_coeus.txt": "ACCÈS RESTREINT - Protocole Titanus activé."
+                }
+            }
+        }
+    }
+}
 
+chemin_actuel = ["C:", "Users", "Damian"]
+
+## Fonctions outil
+def slow_print(text, delay=0.05):
+    """Affiche le texte caractère par caractère avec un délai spécifié entre chaque caractère."""
+    for char in text:
+        print(char, end='', flush=True)
+        time.sleep(delay) 
+
+def obtenir_dossier_courant():
+    """Navigue dans SYSTEME_FICHIERS selon chemin_actuel."""
+    dossier = SYSTEME_FICHIERS
+    for etape in chemin_actuel:
+        dossier = dossier[etape]
+    return dossier
+
+def get_prompt():
+    """Génère dynamiquement 'C:\\Users\\Damian> '."""
+    return "\\".join(chemin_actuel) + "> "
+
+## Fonctions terminal
 def func_help(args):
-    print(f"""Aide :
-    - help : Affiche cette aide"
-    - test : Exécute un test
-    - quit : Quitte le terminal""")
+    """Affiche l'aide du terminal."""
+    print("""Aide :
+    - help          : Affiche cette aide
+    - dir           : Liste les fichiers et dossiers
+    - cd <dossier>  : Change de dossier (ou 'cd ..' pour revenir)
+    - read <fichier>: Lit le contenu d'un fichier
+    - ver           : Affiche la version du système
+    - test          : Exécute un test
+    - quit          : Quitte le terminal
+    """)
 
 def func_test(args):
+    """Exécute un test."""
     print("Test exécuté avec succès !")
 
 def func_quit(args):
-    print(f"Sortie du terminal...{RESET}")
-    exit(1)
+    """Quitte le terminal."""
+    print(f"{JAUNE}Voulez-vous vraiment quitter le terminal ? (y/n) {VERT}", end="")
+    reponse = input().strip().lower()
+    if reponse == "y":
+        print(f"Sortie du terminal...{BLANC}")
+        exit(0)
+    else:
+        print(f"Annulation de la sortie...{VERT}")
+
+def func_ver(args):
+    """Affiche la version du système."""
+    print("""Bios version 4.02
+    Kernel type : COEUS v.3.1
+    Kernel build : 2003-11-26
+    Proprietary software - All rights reserved
+    Copyright (c) 1998-2005 Titanus Corporation. 
+    """)
+
+def func_dir(args):
+    """Liste le contenu du dossier actuel."""
+    dossier = obtenir_dossier_courant()
+    print(f"\n Répertoire de {'\\'.join(chemin_actuel)}\n")
+    for nom, contenu in dossier.items():
+        if isinstance(contenu, dict):
+            print(f"  <DIR>          {nom}")
+        else:
+            print(f"                 {nom}")
+    print("")
+
+def func_cd(args):
+    """Change de répertoire."""
+    if not args:
+        print(f"{JAUNE}Usage : cd <dossier> ou cd ..{VERT}")
+        return
+
+    cible = args[0]
+    if cible == "..":
+        if len(chemin_actuel) > 1:
+            chemin_actuel.pop()
+    else:
+        dossier = obtenir_dossier_courant()
+        if cible in dossier and isinstance(dossier[cible], dict):
+            chemin_actuel.append(cible)
+        else:
+            print(f"{ROUGE}Le chemin spécifié '{cible}' est introuvable.{VERT}")
+
+def func_read(args):
+    """Lit un fichier texte."""
+    if not args:
+        print(f"{JAUNE}Usage : read <fichier>{VERT}")
+        return
+
+    fichier = args[0]
+    dossier = obtenir_dossier_courant()
+    if fichier in dossier and isinstance(dossier[fichier], str):
+        print(f"\n--- {fichier} ---")
+        print(dossier[fichier])
+        print("-" * (len(fichier) + 8) + "\n")
+    else:
+        print(f"{ROUGE}Impossible de lire le fichier '{fichier}'.{VERT}")
 
 COMMANDS = {
     "help": func_help,
     "test": func_test,
-    "quit": func_quit
+    "quit": func_quit,
+    "ver": func_ver,
+    "dir": func_dir,
+    "cd": func_cd,
+    "read": func_read
 }
 
-terminal_entry = 'C:\\Users\\Damian>'
-
-def terminal_formating():
-    print("")
-    print("")
-    for char in terminal_entry:
-        print(char,end='',flush=True)
-        time.sleep(0.05)
-
-
+## Affichage dans le terminal
+def terminal_formating(art):
+    time.sleep(0.5)
+    print(f"{VERT}BIOS v4.02 - Initialisation de la mémoire...", flush=True)
+    time.sleep(0.8)
+    print("Chargement du noyau COEUS", end="", flush=True)
+    time.sleep(random.uniform(0.3, 0.7))
+    print(".", end="", flush=True)
+    time.sleep(random.uniform(0.3, 1.0))
+    print(".", end="", flush=True)
+    time.sleep(random.uniform(0.3, 1.0))
+    print(".", end="", flush=True)
+    time.sleep(random.uniform(0.3, 0.7))
+    print(" [OK]", flush=True)
+    for ligne in art.splitlines():
+        print(ligne, flush=True)
+        time.sleep(0.25)
+    print("\n")
+    slow_print(get_prompt(), delay=0.06)
 
 ascii_art = rf"""{VERT}
           . - ~ * # @ # * ~ - .
@@ -58,19 +169,22 @@ ascii_art = rf"""{VERT}
     # @ * '                       ' * @ # ~ - ~ # @ * '           ' * @ #
 """
 
-print(ascii_art)
+terminal_formating(ascii_art)
 
-terminal_formating()
+## Boucle principale du terminal
 while True:
     saisie = input().strip()
     if saisie == "":
-        terminal_formating()
+        slow_print(get_prompt())
         continue
+    
     commandes = saisie.split()
-    code = commandes[0]
+    code = commandes[0].lower()
     arguments = commandes[1:]
+    
     if code in COMMANDS:
         COMMANDS[code](arguments)
     else:
         print(f"{ROUGE}ERREUR : '{code}' n'est pas reconnu comme une commande interne.{VERT}")
-    print(terminal_entry,end='',flush=True)
+        
+    slow_print(get_prompt())
