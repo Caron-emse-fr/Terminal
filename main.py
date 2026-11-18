@@ -4,13 +4,115 @@
 import time
 import random
 import file_system
+import os
+import UTIL
+import math
+import array
+os.environ['PYGAME_HIDE_SUPPORT_PROMPT'] = '1'
+import pygame
+
+os.system("")
+
+def creer_son_pc_90s(frequence=125, duree_sec=0.075, volume=0.35):
+  """
+    Génère un son grave, très étouffé et chaud façon haut-parleur interne
+    de vieux PC des années 90-2000.
+    """
+  sample_rate = 44100
+  n_samples = int(sample_rate * duree_sec)
+  buf = array.array("h")
+
+  # Deux étages de filtrage passe-bas pour un son bien sourd ("derrière un boîtier")
+  filtre_1 = 0.0
+  filtre_2 = 0.0
+  phase = 0.0
+
+  for x in range(n_samples):
+    t = x / n_samples
+
+    # 1. Enveloppe douce : attaque feutrée (12%) et relâchement rond (zéro clic)
+    if t < 0.12:
+      enveloppe = (t / 0.12) ** 1.5
+    else:
+      enveloppe = (1.0 - (t - 0.12) / 0.88) ** 2.2
+
+    # 2. Légère chute de fréquence (pitch drop) : donne l'effet "doum" sourd
+    freq_actuelle = frequence * (1.0 - 0.18 * t)
+    phase += 2 * math.pi * freq_actuelle / sample_rate
+
+    # 3. Onde hybride (sinus + onde carrée douce façon vieux PC speaker)
+    sinus = math.sin(phase)
+    carre_doux = math.tanh(2.5 * sinus)  # Onde carrée arrondie sans agressivité
+
+    # 4. Double filtre passe-bas très prononcé (étouffe complètement les aigus)
+    filtre_1 = 0.92 * filtre_1 + 0.05 * carre_doux
+    filtre_2 = 0.90 * filtre_2 + 0.10 * filtre_1
+
+    # 5. Micro-quantification Lo-Fi (effet DAC années 90)
+    signal_lofi = round(filtre_2 * 32) / 32
+
+    valeur = int(32767 * volume * enveloppe * signal_lofi * 2.2)
+    # Sécurité anti-saturation
+    valeur = max(-32767, min(32767, valeur))
+    buf.append(valeur)
+
+  return pygame.mixer.Sound(buffer=buf)
 
 ## Couleurs 
-VERT = "\033[92m"
-ROUGE = "\033[91m"
-JAUNE = "\033[93m"
-BLANC = "\033[0m"
+VERT = UTIL.VERT
+ROUGE = UTIL.ROUGE
+JAUNE = UTIL.JAUNE
+BLANC = UTIL.BLANC
+VERT_FONCE = UTIL.VERT_FONCE
+ROUGE_FONCE = UTIL.ROUGE_FONCE
+JAUNE_FONCE = UTIL.JAUNE_FONCE
 
+## Sons
+def init_audio():
+  """Initialise le mixer pygame uniquement s'il ne l'est pas déjà."""
+  if not pygame.mixer.get_init():
+    pygame.mixer.init(frequency=44100, size=-16, channels=1, buffer=512)
+
+def assembler_jingle(liste_notes):
+  """Assemble plusieurs appels à creer_son_pc_90s en un seul Sound pygame."""
+  init_audio()
+  raw_total = bytearray()
+  for freq, duree, vol in liste_notes:
+    son = creer_son_pc_90s(frequence=freq, duree_sec=duree, volume=vol)
+    raw_total.extend(son.get_raw())
+  return pygame.mixer.Sound(buffer=bytes(raw_total))
+
+
+# Pré-génération des deux jingles à partir de ta fonction exacte
+SON_SUCCES = assembler_jingle([
+    (145, 0.09, 0.25),  # Note 1 : courte et grave
+    (215, 0.18, 0.25),  # Note 2 : plus haute et posée ("doum-DOUM !")
+])
+
+SON_ECHEC = assembler_jingle([
+    (130, 0.12, 0.25),  # Note 1 : grave
+    (85, 0.25, 0.15),  # Note 2 : très sourde et basse ("doum-boum...")
+])
+SON_ENTRANCE = assembler_jingle([
+    (110, 0.16, 0.40),  # Note 1 : La grave (mise sous tension)
+    (138, 0.16, 0.42),  # Note 2 : Do#
+    (165, 0.16, 0.45),  # Note 3 : Mi
+    (220, 0.41, 0.48),  # Note 4 : La à l'octave, plus longue ("BOUUUM...")
+    (1,1,0.0),  # Pause
+    (290, 0.21, 0.50),  
+])
+SON_QUIT = assembler_jingle([
+    (230, 2.5, 0.15),
+    (150, 1.3, 0.15), 
+    (80, 1.5, 0.15),
+]) 
+
+SON_PRINT = assembler_jingle([
+    (55, 0.05, 0.15),
+])
+SON_EVIL = assembler_jingle([
+    (55, 2.0, 0.15),
+])
 ## Systeme Fichier (placé avant l'affichage pour que get_prompt() fonctionne dès le début)
 SYSTEME_FICHIERS = {
     "C:": {
@@ -21,6 +123,11 @@ SYSTEME_FICHIERS = {
                 "readme.md": file_system.readme_md,
                 "Secret": {
                     "secrets.txt": file_system.secrets_txt,
+                    "Asteria": ("Serieusement ?? Tu fais LA MAUVAISE COMMANDE dans LE MAUVAISE DOSSIER ??", True),
+                },
+                "Asteria":{
+                    "hidden":True,
+                    
                 }
             }
         }
@@ -30,11 +137,30 @@ SYSTEME_FICHIERS = {
 chemin_actuel = ["C:", "Users", "Damian"]
 
 ## Fonctions outil
-def slow_print(text, delay=0.05):
-    """Affiche le texte caractère par caractère avec un délai spécifié entre chaque caractère."""
-    for char in text:
-        print(char, end='', flush=True)
-        time.sleep(delay) 
+def slow_print(text, delay=0.04, frequence=55):
+  init_audio()
+
+  # Légères variations graves pour imiter l'électronique analogique instable
+  sons = [
+      creer_son_pc_90s(
+          frequence=frequence * f, duree_sec=delay * 2, volume=0.05
+      )
+      for f in (0.94, 0.98, 1.02, 1.05)
+  ]
+
+  compteur = 0
+  for char in text:
+    print(char, end="", flush=True)
+
+    if char not in (" ", "\n", "\t"):
+      if compteur % 3 == 0:
+        random.choice(sons).play()
+      compteur += 1
+
+    time.sleep(delay)
+
+  time.sleep(delay * 2)
+
 
 def obtenir_dossier_courant():
     """Navigue dans SYSTEME_FICHIERS selon chemin_actuel."""
@@ -47,34 +173,42 @@ def get_prompt():
     """Génère dynamiquement 'C:\\Users\\Damian> '."""
     return "\\".join(chemin_actuel) + "> "
 
+
 ## Fonctions terminal
+
 def func_help(args):
     """Affiche l'aide du terminal."""
-    print("""Aide :
-    - help          : Affiche cette aide
-    - dir           : Liste les fichiers et dossiers
-    - cd <dossier>  : Change de dossier (ou 'cd ..' pour revenir)
-    - read <fichier>: Lit le contenu d'un fichier
-    - ver           : Affiche la version du système
-    - test          : Exécute un test
-    - quit          : Quitte le terminal
-    """)
-
-def func_test(args):
-    """Exécute un test."""
-    print("Test exécuté avec succès !")
+    luck = random.randint(1, 100)
+    if luck == 42:
+        SON_EVIL.play()
+        print(f"{ROUGE_FONCE}Il est encore temps de {ROUGE}quitter{VERT}")
+    else:
+        SON_SUCCES.play()
+        print("""Aide :
+        - help          : Affiche cette aide
+        - ls           : Liste les fichiers et dossiers
+        - cd <dossier>  : Change de dossier (ou 'cd ..' pour revenir)
+        - read <fichier>: Lit le contenu d'un fichier
+        - ver           : Affiche la version du système
+        - quit          : Quitte le terminal
+        """)
 
 def func_quit(args):
     """Quitte le terminal."""
+    SON_PRINT.play()
     print(f"{JAUNE}Voulez-vous vraiment quitter le terminal ? (y/n) {VERT}", end="")
     reponse = input().strip().lower()
     if reponse == "y":
         print(f"Sortie du terminal...{BLANC}")
+        SON_QUIT.play()
+        time.sleep(4)
         exit(0)
     else:
         print(f"Annulation de la sortie...{VERT}")
+        SON_ECHEC.play()
 
 def func_ver(args):
+    SON_SUCCES.play()
     """Affiche la version du système."""
     print(f"""
     Bios version 4.02
@@ -84,11 +218,18 @@ def func_ver(args):
     Copyright (c) 1998-2003 Titanus Corporation. 
     """)
 
-def func_dir(args):
+def func_ls(args):
     """Liste le contenu du dossier actuel."""
+    SON_SUCCES.play()
     dossier = obtenir_dossier_courant()
     print(f"\n Répertoire de {'\\'.join(chemin_actuel)}\n")
     for nom, contenu in dossier.items():
+        if isinstance(contenu, dict) and contenu.get("hidden", False):
+            continue  # Ignore les dossiers cachés
+        if isinstance(contenu, tuple) and len(contenu)==2 and contenu[1] == True:
+            continue  # Ignore les fichiers cachés
+        if nom =="hidden":
+            continue  # Ignore le dossier "Hidden"
         if isinstance(contenu, dict):
             print(f"  <DIR>          {nom}")
         else:
@@ -98,6 +239,7 @@ def func_dir(args):
 def func_cd(args):
     """Change de répertoire."""
     if not args:
+        SON_PRINT.play()
         print(f"{JAUNE}Usage : cd <dossier> ou cd ..{VERT}")
         return
 
@@ -109,8 +251,10 @@ def func_cd(args):
         dossier = obtenir_dossier_courant()
         if cible in dossier and isinstance(dossier[cible], dict):
             chemin_actuel.append(cible)
+            SON_SUCCES.play()
         else:
             print(f"{ROUGE}Le chemin spécifié '{cible}' est introuvable.{VERT}")
+            SON_ECHEC.play()
 
 def func_read(args):
     """Lit un fichier texte."""
@@ -125,32 +269,38 @@ def func_read(args):
         donnees = dossier[nom_fichier]  # Le tuple : ("texte", True, "mdp") ou ("texte", False)
         contenu = donnees[0]
         est_protege = donnees[1]
-
+        if est_protege and len(donnees) < 3:
+            est_protege = False  
         if not est_protege:
+            SON_SUCCES.play()
             print(f"\n--- {nom_fichier} ---")
             print(contenu)
             print("-" * (len(nom_fichier) + 8) + "\n")
         else:
             bon_mdp = donnees[2]
+            SON_PRINT.play()
             mot_de_passe = input(f"{JAUNE}Ce fichier est protégé. Veuillez entrer le mot de passe : {VERT}").strip()
             
             if mot_de_passe == bon_mdp:
+                SON_SUCCES.play()
                 print(f"\n--- {nom_fichier} ---")
                 print(contenu)
                 print("-" * (len(nom_fichier) + 8) + "\n")
                 donnees = (contenu, False)  # Déprotéger le fichier après lecture
                 dossier[nom_fichier] = donnees 
             else:
-                print(f"{ROUGE}Mot de passe incorrect. Accès refusé.{VERT}")
+                print(f"{ROUGE}Mot de passe incorrect. Accès refusé.{VERT}")  
+                SON_ECHEC.play()      
     else:
         print(f"{ROUGE}Impossible de lire le fichier '{nom_fichier}'.{VERT}")
+        SON_ECHEC.play()
+
 
 COMMANDS = {
     "help": func_help,
-    "test": func_test,
     "quit": func_quit,
     "ver": func_ver,
-    "dir": func_dir,
+    "ls": func_ls,
     "cd": func_cd,
     "read": func_read
 }
@@ -158,23 +308,30 @@ COMMANDS = {
 ## Affichage dans le terminal
 
 def terminal_formating(art):
-    time.sleep(0.5)
+    SON_ENTRANCE.play()
+    time.sleep(1)
     print(f"{VERT}BIOS v4.02 - Initialisation de la mémoire...", flush=True)
     time.sleep(0.8)
     print("Chargement du noyau COEUS", end="", flush=True)
     time.sleep(random.uniform(0.3, 0.7))
     print(".", end="", flush=True)
+    SON_PRINT.play() 
     time.sleep(random.uniform(0.3, 1.0))
     print(".", end="", flush=True)
+    SON_PRINT.play() 
     time.sleep(random.uniform(0.3, 1.0))
     print(".", end="", flush=True)
+    SON_PRINT.play() 
     time.sleep(random.uniform(0.3, 0.7))
+    SON_PRINT.play() 
     print(" [OK]", flush=True)
     for ligne in art.splitlines():
         print(ligne, flush=True)
+        SON_PRINT.play()
         time.sleep(0.25)
     print("\n")
     slow_print(f"COEUS (version 3.1)", delay=0.03)
+    print("\n")
     slow_print(f"(c) 1998-2003 Titanus Corporation. All rights reserved.",delay=0.03)
     print("\n")
     slow_print(f"{JAUNE}Tapez 'help' pour obtenir la liste des commandes disponibles.{VERT}", delay=0.03)
@@ -217,6 +374,7 @@ while True:
     if code in COMMANDS:
         COMMANDS[code](arguments)
     else:
+        SON_ECHEC.play()
         print(f"{ROUGE}ERREUR : '{code}' n'est pas reconnu comme une commande interne.{VERT}")
         
     slow_print(get_prompt())
