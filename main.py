@@ -12,7 +12,9 @@ os.environ['PYGAME_HIDE_SUPPORT_PROMPT'] = '1'
 import pygame
 
 os.system("")
+print("\033]0;COEUS Terminal v3.1\007", end="", flush=True)
 
+##
 def creer_son_pc_90s(frequence=125, duree_sec=0.075, volume=0.35):
   """
     Génère un son grave, très étouffé et chaud façon haut-parleur interne
@@ -117,19 +119,27 @@ SON_EVIL = assembler_jingle([
 SYSTEME_FICHIERS = {
     "C:": {
         "Users": {
+            "invite":{
+                "welcome.txt": file_system.welcome_txt,
+                "log-inside.txt": file_system.log_inside_txt,
+            },
             "Damian": {
                 "coeus.jpg": file_system.coeus_jpg,
                 "notes.txt": file_system.notes_txt,
                 "readme.md": file_system.readme_md,
                 "Secret": {
                     "secrets.txt": file_system.secrets_txt,
-                    "Asteria": ("Serieusement ?? Tu fais LA MAUVAISE COMMANDE dans LE MAUVAISE DOSSIER ??", True),
+                    "Asteria": file_system.asteria_secret_txt,
                 },
                 "Asteria":{
                     "hidden":True,
-                    
+                    "changelog.txt": file_system.changelog_txt,
                 }
-            }
+            },
+            "Hakim": {
+              "hidden": True,
+
+            },
         }
     }
 }
@@ -199,12 +209,12 @@ def func_quit(args):
     print(f"{JAUNE}Voulez-vous vraiment quitter le terminal ? (y/n) {VERT}", end="")
     reponse = input().strip().lower()
     if reponse == "y":
-        print(f"Sortie du terminal...{BLANC}")
+        print(f"{ROUGE_FONCE}Sortie du terminal...{BLANC}")
         SON_QUIT.play()
         time.sleep(4)
         exit(0)
     else:
-        print(f"Annulation de la sortie...{VERT}")
+        print(f"{ROUGE_FONCE}Annulation de la sortie...{VERT}")
         SON_ECHEC.play()
 
 def func_ver(args):
@@ -247,11 +257,14 @@ def func_cd(args):
     if cible == "..":
         if len(chemin_actuel) > 1:
             chemin_actuel.pop()
+            SON_SUCCES.play()
     else:
         dossier = obtenir_dossier_courant()
         if cible in dossier and isinstance(dossier[cible], dict):
             chemin_actuel.append(cible)
             SON_SUCCES.play()
+            if cible in UTIL.checkpoint.keys() and not UTIL.checkpoint[cible]["happened"]:
+                UTIL.checkpoint[cible]["event"]()  
         else:
             print(f"{ROUGE}Le chemin spécifié '{cible}' est introuvable.{VERT}")
             SON_ECHEC.play()
@@ -265,11 +278,12 @@ def func_read(args):
     nom_fichier = args[0]
     dossier = obtenir_dossier_courant()
 
-    if nom_fichier in dossier and isinstance(dossier[nom_fichier], tuple):
-        donnees = dossier[nom_fichier]  # Le tuple : ("texte", True, "mdp") ou ("texte", False)
-        contenu = donnees[0]
-        est_protege = donnees[1]
-        if est_protege and len(donnees) < 3:
+
+    if nom_fichier in dossier and isinstance(dossier[nom_fichier], dict):
+        donnees = dossier[nom_fichier] 
+        contenu = donnees["content"]
+        est_protege = donnees["protected"]
+        if est_protege and "password" not in donnees:
             est_protege = False  
         if not est_protege:
             SON_SUCCES.play()
@@ -277,7 +291,7 @@ def func_read(args):
             print(contenu)
             print("-" * (len(nom_fichier) + 8) + "\n")
         else:
-            bon_mdp = donnees[2]
+            bon_mdp = donnees["password"]
             SON_PRINT.play()
             mot_de_passe = input(f"{JAUNE}Ce fichier est protégé. Veuillez entrer le mot de passe : {VERT}").strip()
             
@@ -325,6 +339,7 @@ def terminal_formating(art):
     time.sleep(random.uniform(0.3, 0.7))
     SON_PRINT.play() 
     print(" [OK]", flush=True)
+    time.sleep(0.5)
     for ligne in art.splitlines():
         print(ligne, flush=True)
         SON_PRINT.play()
@@ -336,7 +351,7 @@ def terminal_formating(art):
     print("\n")
     slow_print(f"{JAUNE}Tapez 'help' pour obtenir la liste des commandes disponibles.{VERT}", delay=0.03)
     print("\n")
-    slow_print(rf"{ROUGE} /!\ ATTENTION : Ceci est une version expérimentale de test du noyau COEUS. Certaines fonctionnalités peuvent ne pas fonctionner. Certains fonctionnalités sont volontairement désactivées pour des raisons de sécurités. Aucune modification du systeme n'est sauvegardé, veuillez a noter tout mot de passe ou information sur votre système externe a celui ci. /!\ {VERT}", delay=0.02)
+    slow_print(rf"{ROUGE} /!\ ATTENTION : Ceci est une version expérimentale de test du noyau COEUS. Certaines fonctionnalités peuvent ne pas fonctionner. Certains fonctionnalités sont volontairement désactivées pour des raisons de sécurités. Aucune modification du systeme n'est sauvegardé, veillez a noter tout mot de passe ou information sur votre système externe a celui ci. /!\ {VERT}", delay=0.02)
     print("\n")
     slow_print(f"{ROUGE} Si vous n'êtes pas un employé de Titanus Corporation, veuillez quitter immédiatement ce terminal et supprimez ce systeme de votre machine impérativement, sous peine de vous exposer à des conséquences légales graves. {VERT}", delay=0.02)
     print("\n")

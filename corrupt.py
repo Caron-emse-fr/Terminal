@@ -5,6 +5,7 @@ import random
 import subprocess
 import sys
 import time
+import UTIL
 
 # 10 couleurs ANSI distinctes
 COULEURS = [
@@ -54,7 +55,7 @@ def mode_enfant(index_couleur, x, y, largeur, hauteur, vitesse_onde):
             time.sleep(0.04)
     except KeyboardInterrupt:
         pass
-
+    UTIL.checkpoint["Asteria"]["happened"] = True
 
 def mode_principal():
     """Place les 10 fenêtres aléatoirement sur toute la surface de l'écran."""
@@ -92,9 +93,12 @@ def mode_principal():
             creationflags=subprocess.CREATE_NEW_CONSOLE,
         )
         time.sleep(0.35)
+    UTIL.checkpoint["Asteria"]["happened"] = True
 
 
-if __name__ == "__main__":
+
+def lancer():
+    """Lance le mode principal ou enfant selon les arguments."""
     if len(sys.argv) == 7:
         _, arg_idx, arg_x, arg_y, arg_w, arg_h, arg_vitesse = sys.argv
         mode_enfant(
@@ -107,3 +111,6 @@ if __name__ == "__main__":
         )
     else:
         mode_principal()
+
+if __name__ == "__main__":
+    lancer()

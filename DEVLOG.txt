@@ -1,0 +1,3 @@
+Titanus= Entreprise tech annéees 90-2000 ultra avancée
+COEUS = son kernel privé pour ses techno
+ASTERIA = "intranet" privé ultra poussé, utilise les lignes électriques pour la communications entre 2 machines. Virtuellement un internet parallèle intraçable (communication via fichiers) 
