@@ -27,7 +27,8 @@ secrets_txt = {
 asteria_secret_txt = {
     "type":"texte",
     "content": f"Serieusement ?? Tu fais LA MAUVAISE COMMANDE dans LE MAUVAISE DOSSIER ??",
-    "protected": True
+    "protected": False,
+    "hidden": True
 }
 
 welcome_txt = {

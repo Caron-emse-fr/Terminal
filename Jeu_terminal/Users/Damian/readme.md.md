@@ -1,3 +1,0 @@
-Le coeur COEUS est un projet de Titanus Corporation visant à créer un système d'exploitation avancé et sécurisé. Cette version expérimentale est destinée à des fins de test et ne dois être manipulée que par des developpeurs compétents. Aucune donnée ne sera sauvegardée, il est donc conseillé de noter tout mot de passe ou information importante sur un support externe. Titanus corporation se dédouane de tout problème liée à une utilisation non autorisée de ce programme.
-
-Nan sérieux ça fait 2 ans qu'on a jamais montré ce kernel a personne, genre c'est pas mon fric qui est investi la dedans, mais bon qui y crois encore dans l'équipe ? On va dans le mur avec ce projet, ou pire encore.

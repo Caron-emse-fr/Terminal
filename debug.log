@@ -1,0 +1,117 @@
+2026-11-19 18:07:43,465 - [ERROR] - Une exception inattendue s'est produite :  sur la saisie 
+Traceback (most recent call last):
+  File "c:\Users\Utilisateur\Documents\Personnal Project\Terminal\main.py", line 365, in <module>
+    saisie = input().strip()
+             ~~~~~^^
+EOFError
+2026-11-19 18:07:54,766 - [ERROR] - Une exception inattendue s'est produite :  sur la saisie 
+Traceback (most recent call last):
+  File "c:\Users\Utilisateur\Documents\Personnal Project\Terminal\main.py", line 365, in <module>
+    saisie = input().strip()
+             ~~~~~^^
+EOFError
+2026-11-19 18:15:53,544 - [ERROR] - Une exception inattendue s'est produite : EOFError
+Traceback (most recent call last):
+  File "c:\Users\Utilisateur\Documents\Personnal Project\Terminal\main.py", line 366, in <module>
+    saisie = input().strip()
+             ~~~~~^^
+EOFError
+2026-11-19 18:17:01,712 - [ERROR] - Une exception inattendue s'est produite : EOFError
+Traceback (most recent call last):
+  File "c:\Users\Utilisateur\Documents\Personnal Project\Terminal\main.py", line 366, in <module>
+    saisie = input().strip()
+             ~~~~~^^
+EOFError
+2026-11-19 18:17:56,700 - [ERROR] - Une exception inattendue s'est produite : EOFError
+Traceback (most recent call last):
+  File "c:\Users\Utilisateur\Documents\Personnal Project\Terminal\main.py", line 366, in <module>
+    saisie = input().strip()
+             ~~~~~^^
+EOFError
+2026-11-19 18:17:58,235 - [ERROR] - Une exception inattendue s'est produite : EOFError
+Traceback (most recent call last):
+  File "c:\Users\Utilisateur\Documents\Personnal Project\Terminal\main.py", line 366, in <module>
+    saisie = input().strip()
+             ~~~~~^^
+EOFError
+2026-11-19 18:18:06,026 - [ERROR] - Une exception inattendue s'est produite : EOFError
+Traceback (most recent call last):
+  File "c:\Users\Utilisateur\Documents\Personnal Project\Terminal\main.py", line 366, in <module>
+    saisie = input().strip()
+             ~~~~~^^
+EOFError
+2026-11-19 18:20:15,390 - [ERROR] - Une exception inattendue s'est produite : EOFError
+Traceback (most recent call last):
+  File "c:\Users\Utilisateur\Documents\Personnal Project\Terminal\main.py", line 366, in <module>
+    saisie = input().strip()
+             ~~~~~^^
+EOFError
+2026-11-19 18:21:35,527 - [ERROR] - Une exception inattendue s'est produite : EOFError
+Traceback (most recent call last):
+  File "c:\Users\Utilisateur\Documents\Personnal Project\Terminal\main.py", line 366, in <module>
+    saisie = input().strip()
+             ~~~~~^^
+EOFError
+2026-11-19 18:21:36,828 - [ERROR] - Une exception inattendue s'est produite : EOFError
+Traceback (most recent call last):
+  File "c:\Users\Utilisateur\Documents\Personnal Project\Terminal\main.py", line 366, in <module>
+    saisie = input().strip()
+             ~~~~~^^
+EOFError
+2026-11-19 18:21:37,960 - [ERROR] - Une exception inattendue s'est produite : EOFError
+Traceback (most recent call last):
+  File "c:\Users\Utilisateur\Documents\Personnal Project\Terminal\main.py", line 366, in <module>
+    saisie = input().strip()
+             ~~~~~^^
+EOFError
+2026-11-19 18:23:04,228 - [ERROR] - Une exception inattendue s'est produite : EOFError
+Traceback (most recent call last):
+  File "c:\Users\Utilisateur\Documents\Personnal Project\Terminal\main.py", line 367, in <module>
+    saisie = input().strip()
+             ~~~~~^^
+EOFError
+2026-11-19 18:23:05,384 - [ERROR] - Une exception inattendue s'est produite : EOFError
+Traceback (most recent call last):
+  File "c:\Users\Utilisateur\Documents\Personnal Project\Terminal\main.py", line 367, in <module>
+    saisie = input().strip()
+             ~~~~~^^
+EOFError
+2026-11-19 18:27:21,247 - [ERROR] - Une exception inattendue s'est produite : EOFError
+Traceback (most recent call last):
+  File "c:\Users\Utilisateur\Documents\Personnal Project\Terminal\main.py", line 367, in <module>
+    saisie = input().strip()
+             ~~~~~^^
+EOFError
+2026-11-19 18:27:22,908 - [ERROR] - Une exception inattendue s'est produite : EOFError
+Traceback (most recent call last):
+  File "c:\Users\Utilisateur\Documents\Personnal Project\Terminal\main.py", line 367, in <module>
+    saisie = input().strip()
+             ~~~~~^^
+EOFError
+2026-11-19 18:29:19,596 - [ERROR] - Une exception inattendue s'est produite : 'content' sur la saisie 'read Secret'
+Traceback (most recent call last):
+  File "c:\Users\Utilisateur\Documents\Personnal Project\Terminal\main.py", line 380, in <module>
+    COMMANDS[code](arguments)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "c:\Users\Utilisateur\Documents\Personnal Project\Terminal\main.py", line 265, in func_read
+    contenu = donnees["content"]
+              ~~~~~~~^^^^^^^^^^^
+KeyError: 'content'
+2026-11-19 18:32:42,161 - [ERROR] - Une exception inattendue s'est produite : 'protected' sur la saisie 'read Asteria'
+Traceback (most recent call last):
+  File "c:\Users\Utilisateur\Documents\Personnal Project\Terminal\main.py", line 378, in <module>
+    COMMANDS[code](arguments)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "c:\Users\Utilisateur\Documents\Personnal Project\Terminal\main.py", line 263, in func_read
+    est_protege = donnees["protected"]
+                  ~~~~~~~^^^^^^^^^^^^^
+KeyError: 'protected'
+2026-11-19 18:32:51,570 - [ERROR] - Une exception inattendue s'est produite : 'protected' sur la saisie 'read Asteria'
+Traceback (most recent call last):
+  File "c:\Users\Utilisateur\Documents\Personnal Project\Terminal\main.py", line 378, in <module>
+    COMMANDS[code](arguments)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "c:\Users\Utilisateur\Documents\Personnal Project\Terminal\main.py", line 263, in func_read
+    est_protege = donnees["protected"]
+                  ~~~~~~~^^^^^^^^^^^^^
+KeyError: 'protected'

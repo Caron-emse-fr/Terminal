@@ -8,11 +8,16 @@ import os
 import UTIL
 import math
 import array
+import folders
+import traceback
+import signal
 os.environ['PYGAME_HIDE_SUPPORT_PROMPT'] = '1'
 import pygame
 
 os.system("")
 print("\033]0;COEUS Terminal v3.1\007", end="", flush=True)
+
+signal.signal(signal.SIGINT, signal.SIG_IGN)  # Ignore Ctrl+C
 
 ##
 def creer_son_pc_90s(frequence=125, duree_sec=0.075, volume=0.35):
@@ -115,34 +120,10 @@ SON_PRINT = assembler_jingle([
 SON_EVIL = assembler_jingle([
     (55, 2.0, 0.15),
 ])
-## Systeme Fichier (placé avant l'affichage pour que get_prompt() fonctionne dès le début)
-SYSTEME_FICHIERS = {
-    "C:": {
-        "Users": {
-            "invite":{
-                "welcome.txt": file_system.welcome_txt,
-                "log-inside.txt": file_system.log_inside_txt,
-            },
-            "Damian": {
-                "coeus.jpg": file_system.coeus_jpg,
-                "notes.txt": file_system.notes_txt,
-                "readme.md": file_system.readme_md,
-                "Secret": {
-                    "secrets.txt": file_system.secrets_txt,
-                    "Asteria": file_system.asteria_secret_txt,
-                },
-                "Asteria":{
-                    "hidden":True,
-                    "changelog.txt": file_system.changelog_txt,
-                }
-            },
-            "Hakim": {
-              "hidden": True,
 
-            },
-        }
-    }
-}
+## Systeme Fichier (placé avant l'affichage pour que get_prompt() fonctionne dès le début)
+
+SYSTEME_FICHIERS = folders.SYSTEME_FICHIERS
 
 chemin_actuel = ["C:", "Users", "Damian"]
 
@@ -236,11 +217,9 @@ def func_ls(args):
     for nom, contenu in dossier.items():
         if isinstance(contenu, dict) and contenu.get("hidden", False):
             continue  # Ignore les dossiers cachés
-        if isinstance(contenu, tuple) and len(contenu)==2 and contenu[1] == True:
-            continue  # Ignore les fichiers cachés
         if nom =="hidden":
             continue  # Ignore le dossier "Hidden"
-        if isinstance(contenu, dict):
+        if "content" not in contenu:
             print(f"  <DIR>          {nom}")
         else:
             print(f"                 {nom}")
@@ -260,7 +239,7 @@ def func_cd(args):
             SON_SUCCES.play()
     else:
         dossier = obtenir_dossier_courant()
-        if cible in dossier and isinstance(dossier[cible], dict):
+        if cible in dossier and "content" not in dossier[cible]:
             chemin_actuel.append(cible)
             SON_SUCCES.play()
             if cible in UTIL.checkpoint.keys() and not UTIL.checkpoint[cible]["happened"]:
@@ -278,8 +257,7 @@ def func_read(args):
     nom_fichier = args[0]
     dossier = obtenir_dossier_courant()
 
-
-    if nom_fichier in dossier and isinstance(dossier[nom_fichier], dict):
+    if nom_fichier in dossier:
         donnees = dossier[nom_fichier] 
         contenu = donnees["content"]
         est_protege = donnees["protected"]
@@ -355,6 +333,8 @@ def terminal_formating(art):
     print("\n")
     slow_print(f"{ROUGE} Si vous n'êtes pas un employé de Titanus Corporation, veuillez quitter immédiatement ce terminal et supprimez ce systeme de votre machine impérativement, sous peine de vous exposer à des conséquences légales graves. {VERT}", delay=0.02)
     print("\n")
+    slow_print(f"{JAUNE_FONCE} Je vous rappelle que le raccourcis CTRL+C est désactivé dans ce terminal, pour copier ou coller du texte, selectionnez-le et faites clic droit. {VERT}", delay=0.01)
+    print("\n")
     slow_print(get_prompt(), delay=0.06)
 
 ascii_art = rf"""{VERT}
@@ -373,23 +353,55 @@ ascii_art = rf"""{VERT}
     # @ * '                       ' * @ # ~ - ~ # @ * '           ' * @ #
 """
 
-terminal_formating(ascii_art)
+DEV_MODE = True
+
+if not DEV_MODE:
+    terminal_formating(ascii_art)
+else:
+    SON_ENTRANCE.play()
+    print(f"{ROUGE_FONCE}===DEV MODE ACTIVÉ : Les erreurs seront affichées dans le terminal. ==={VERT}")
+    slow_print(get_prompt())
 
 ## Boucle principale du terminal
 while True:
-    saisie = input().strip()
-    if saisie == "":
-        slow_print(get_prompt())
-        continue
-    
-    commandes = saisie.split()
-    code = commandes[0].lower()
-    arguments = commandes[1:]
-    
-    if code in COMMANDS:
-        COMMANDS[code](arguments)
-    else:
-        SON_ECHEC.play()
-        print(f"{ROUGE}ERREUR : '{code}' n'est pas reconnu comme une commande interne.{VERT}")
+    try:
+        saisie = input().strip()
+        if saisie == "":
+            slow_print(get_prompt())
+            continue
         
-    slow_print(get_prompt())
+        commandes = saisie.split()
+        code = commandes[0].lower()
+        arguments = commandes[1:]
+        
+        if code in COMMANDS:
+            COMMANDS[code](arguments)
+        else:
+            SON_ECHEC.play()
+            print(f"{ROUGE}ERREUR : '{code}' n'est pas reconnu comme une commande interne.{VERT}")
+            
+        slow_print(get_prompt())
+    except KeyboardInterrupt:
+        SON_ECHEC.play()
+        print(f"\n{JAUNE_FONCE} Interruption clavier detectée ! {ROUGE_FONCE}Tapez 'quit' pour quitter le terminal.{VERT}")
+        print("\n")
+        slow_print(get_prompt())
+    except EOFError:
+        UTIL.log_erreur(f"Une exception inattendue s'est produite : EOFError")
+        SON_ECHEC.play()
+        slow_print("\n" + get_prompt())       
+    except Exception as e:
+        UTIL.log_erreur(f"Une exception inattendue s'est produite : {e} sur la saisie '{saisie}'")
+        if DEV_MODE:
+            print(f"{ROUGE}===DEV MODE ERREUR python ===")
+            traceback.print_exc()
+            print(f"===FIN DEV MODE ERREUR python ==={VERT}")
+            print("\n")
+            slow_print(get_prompt())
+        else:
+            SON_ECHEC.play()
+            print(f"{ROUGE} [KERNEL PANIC: 0x004F] Une erreur interne innatendue s'est produite. Veuillez nous excuser pour la gêne occasionnée.{VERT}")
+            print("\n")
+            slow_print(get_prompt())
+
+
