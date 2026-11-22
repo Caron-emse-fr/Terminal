@@ -35,7 +35,7 @@ def placer_fenetre_active(x, y, largeur, hauteur):
 def mode_enfant(index_couleur, x, y, largeur, hauteur, vitesse_onde):
     """Exécuté dans chacun des 10 terminaux avec une vague sinusoïdale."""
     os.system("")  # Active les couleurs ANSI
-
+    ctypes.windll.kernel32.SetConsoleTitleW(f"RUNRUNRUNRUNRUNRUNRUNRUNRUNRUNRUNRUNRUNRUNRUNRUNRUNRUNRUNRUNRUNRUNRUNRUNRUN")
     time.sleep(0.25)
     placer_fenetre_active(x, y, largeur, hauteur)
 
@@ -55,7 +55,6 @@ def mode_enfant(index_couleur, x, y, largeur, hauteur, vitesse_onde):
             time.sleep(0.04)
     except KeyboardInterrupt:
         pass
-    UTIL.checkpoint["Asteria"]["happened"] = True
 
 def mode_principal():
     """Place les 10 fenêtres aléatoirement sur toute la surface de l'écran."""
