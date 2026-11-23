@@ -1,4 +1,4 @@
-### Version 0.0.9
+### Version 0.0.11
 
 ## Imports
 import time
@@ -19,11 +19,14 @@ print("\033]0;COEUS Terminal v3.1\007", end="", flush=True)
 
 signal.signal(signal.SIGINT, signal.SIG_IGN)  # Ignore Ctrl+C
 
+AUDIO_ACTIF = True
+
 ##
 def creer_son_pc_90s(frequence=125, duree_sec=0.075, volume=0.35):
   """
     Génère un son grave, très étouffé et chaud façon haut-parleur interne
     de vieux PC des années 90-2000.
+    Crée un standard pour les sons du terminal.
     """
   sample_rate = 44100
   n_samples = int(sample_rate * duree_sec)
@@ -77,20 +80,32 @@ JAUNE_FONCE = UTIL.JAUNE_FONCE
 ## Sons
 def init_audio():
   """Initialise le mixer pygame uniquement s'il ne l'est pas déjà."""
-  if not pygame.mixer.get_init():
-    pygame.mixer.init(frequency=44100, size=-16, channels=1, buffer=512)
+  global AUDIO_ACTIF
+  try:
+        if not pygame.mixer.get_init():
+            pygame.mixer.init(frequency=44100, size=-16, channels=1, buffer=512)
+  except pygame.error as e:
+        print(f"Erreur lors de l'initialisation du son: {e}")
+        UTIL.log_erreur(f"Erreur lors de l'initialisation du son: {e}")
+        AUDIO_ACTIF = False
 
 def assembler_jingle(liste_notes):
   """Assemble plusieurs appels à creer_son_pc_90s en un seul Sound pygame."""
   init_audio()
+  if not AUDIO_ACTIF:
+      return None  # Retourne None si l'audio n'est pas actif
   raw_total = bytearray()
   for freq, duree, vol in liste_notes:
     son = creer_son_pc_90s(frequence=freq, duree_sec=duree, volume=vol)
     raw_total.extend(son.get_raw())
   return pygame.mixer.Sound(buffer=bytes(raw_total))
 
+def jouer_son(son):
+  """Joue un son pygame si l'audio est actif."""
+  if AUDIO_ACTIF and son is not None:
+      son.play()
 
-# Pré-génération des deux jingles à partir de ta fonction exacte
+# Pré-génération des deux jingles 
 SON_SUCCES = assembler_jingle([
     (145, 0.09, 0.25),  # Note 1 : courte et grave
     (215, 0.18, 0.25),  # Note 2 : plus haute et posée ("doum-DOUM !")
@@ -129,28 +144,29 @@ chemin_actuel = ["C:", "Users", "Damian"]
 
 ## Fonctions outil
 def slow_print(text, delay=0.04, frequence=55):
-  init_audio()
-
-  # Légères variations graves pour imiter l'électronique analogique instable
-  sons = [
+  """Affiche le texte caractère par caractère avec un délai et un son de fond."""
+  if AUDIO_ACTIF:
+    init_audio()
+    # Légères variations graves pour imiter l'électronique analogique instable
+    sons = [
       creer_son_pc_90s(
           frequence=frequence * f, duree_sec=delay * 2, volume=0.05
       )
       for f in (0.94, 0.98, 1.02, 1.05)
-  ]
+    ]
 
-  compteur = 0
-  for char in text:
-    print(char, end="", flush=True)
+    compteur = 0
+    for char in text:
+        print(char, end="", flush=True)
 
-    if char not in (" ", "\n", "\t"):
-      if compteur % 3 == 0:
-        random.choice(sons).play()
-      compteur += 1
+        if char not in (" ", "\n", "\t"):
+            if compteur % 3 == 0:
+                random.choice(sons).play()
+        compteur += 1
 
-    time.sleep(delay)
+        time.sleep(delay)
 
-  time.sleep(delay * 2)
+    time.sleep(delay * 2)
 
 
 def obtenir_dossier_courant():
@@ -168,13 +184,13 @@ def get_prompt():
 ## Fonctions terminal
 
 def func_help(args):
-    """Affiche l'aide du terminal."""
+    """INGAME: Affiche l'aide du terminal."""
     luck = random.randint(1, 100)
     if luck == 42:
-        SON_EVIL.play()
+        jouer_son(SON_EVIL)
         print(f"{ROUGE_FONCE}Il est encore temps de {ROUGE}quitter{VERT}")
     else:
-        SON_SUCCES.play()
+        jouer_son(SON_SUCCES)
         print("""Aide :
         - help          : Affiche cette aide
         - ls           : Liste les fichiers et dossiers
@@ -185,22 +201,22 @@ def func_help(args):
         """)
 
 def func_quit(args):
-    """Quitte le terminal."""
-    SON_PRINT.play()
+    """INGAME: Quitte le terminal."""
+    jouer_son(SON_PRINT)
     print(f"{JAUNE}Voulez-vous vraiment quitter le terminal ? (y/n) {VERT}", end="")
     reponse = input().strip().lower()
     if reponse == "y":
         print(f"{ROUGE_FONCE}Sortie du terminal...{BLANC}")
-        SON_QUIT.play()
+        jouer_son(SON_QUIT)
         time.sleep(4)
         exit(0)
     else:
         print(f"{ROUGE_FONCE}Annulation de la sortie...{VERT}")
-        SON_ECHEC.play()
+        jouer_son(SON_ECHEC)
 
 def func_ver(args):
-    SON_SUCCES.play()
-    """Affiche la version du système."""
+    """INGAME: Affiche la version du système."""
+    jouer_son(SON_SUCCES)
     print(f"""
     Bios version 4.02
     Kernel type : COEUS v.3.1
@@ -210,8 +226,8 @@ def func_ver(args):
     """)
 
 def func_ls(args):
-    """Liste le contenu du dossier actuel."""
-    SON_SUCCES.play()
+    """INGAME: Liste le contenu du dossier actuel."""
+    jouer_son(SON_SUCCES)
     dossier = obtenir_dossier_courant()
     print(f"\n Répertoire de {'\\'.join(chemin_actuel)}\n")
     for nom, contenu in dossier.items():
@@ -226,9 +242,9 @@ def func_ls(args):
     print("")
 
 def func_cd(args):
-    """Change de répertoire."""
+    """INGAME: Change de répertoire."""
     if not args:
-        SON_PRINT.play()
+        jouer_son(SON_PRINT)
         print(f"{JAUNE}Usage : cd <dossier> ou cd ..{VERT}")
         return
 
@@ -236,20 +252,20 @@ def func_cd(args):
     if cible == "..":
         if len(chemin_actuel) > 1:
             chemin_actuel.pop()
-            SON_SUCCES.play()
+            jouer_son(SON_SUCCES)
     else:
         dossier = obtenir_dossier_courant()
         if cible in dossier and "content" not in dossier[cible]:
             chemin_actuel.append(cible)
-            SON_SUCCES.play()
-            if cible in UTIL.checkpoint.keys() and not UTIL.checkpoint[cible]["happened"]:
+            jouer_son(SON_SUCCES)
+            if cible in UTIL.checkpoint.keys() and UTIL.checkpoint[cible]["type"] == "dossier" and not UTIL.checkpoint[cible]["happened"]:
                 UTIL.checkpoint[cible]["event"]()  
         else:
             print(f"{ROUGE}Le chemin spécifié '{cible}' est introuvable.{VERT}")
-            SON_ECHEC.play()
+            jouer_son(SON_ECHEC)
 
 def func_read(args):
-    """Lit un fichier texte."""
+    """INGAME: Lit le contenu d'un fichier"""
     if not args:
         print(f"{JAUNE}Usage : read <fichier>{VERT}")
         return
@@ -258,34 +274,38 @@ def func_read(args):
     dossier = obtenir_dossier_courant()
 
     if nom_fichier in dossier:
-        donnees = dossier[nom_fichier] 
-        contenu = donnees["content"]
-        est_protege = donnees["protected"]
-        if est_protege and "password" not in donnees:
-            est_protege = False  
-        if not est_protege:
-            SON_SUCCES.play()
-            print(f"\n--- {nom_fichier} ---")
-            print(contenu)
-            print("-" * (len(nom_fichier) + 8) + "\n")
-        else:
-            bon_mdp = donnees["password"]
-            SON_PRINT.play()
-            mot_de_passe = input(f"{JAUNE}Ce fichier est protégé. Veuillez entrer le mot de passe : {VERT}").strip()
-            
-            if mot_de_passe == bon_mdp:
-                SON_SUCCES.play()
+        if isinstance(dossier[nom_fichier], dict) and "content" in dossier[nom_fichier]:
+            donnees = dossier[nom_fichier] 
+            contenu = donnees["content"]
+            est_protege = donnees["protected"]
+            if est_protege and "password" not in donnees:
+                est_protege = False  
+            if not est_protege:
+                jouer_son(SON_SUCCES)
                 print(f"\n--- {nom_fichier} ---")
                 print(contenu)
                 print("-" * (len(nom_fichier) + 8) + "\n")
-                donnees = (contenu, False)  # Déprotéger le fichier après lecture
-                dossier[nom_fichier] = donnees 
             else:
-                print(f"{ROUGE}Mot de passe incorrect. Accès refusé.{VERT}")  
-                SON_ECHEC.play()      
+                bon_mdp = donnees["password"]
+                jouer_son(SON_PRINT)
+                mot_de_passe = input(f"{JAUNE}Ce fichier est protégé. Veuillez entrer le mot de passe : {VERT}").strip()
+                
+                if mot_de_passe == bon_mdp:
+                    jouer_son(SON_SUCCES)
+                    print(f"\n--- {nom_fichier} ---")
+                    print(contenu)
+                    print("-" * (len(nom_fichier) + 8) + "\n")
+                    donnees["protected"] = False  # Déprotéger le fichier après lecture
+                    dossier[nom_fichier] = donnees 
+                else:
+                    print(f"{ROUGE}Mot de passe incorrect. Accès refusé.{VERT}")  
+                    jouer_son(SON_ECHEC)
+        else:
+            print(f"{ROUGE} '{nom_fichier}' n'est pas un fichier lisible.{VERT}")
+            jouer_son(SON_ECHEC)
     else:
         print(f"{ROUGE}Impossible de lire le fichier '{nom_fichier}'.{VERT}")
-        SON_ECHEC.play()
+        jouer_son(SON_ECHEC)
 
 
 COMMANDS = {
@@ -300,27 +320,28 @@ COMMANDS = {
 ## Affichage dans le terminal
 
 def terminal_formating(art):
-    SON_ENTRANCE.play()
+    """Initialise le terminal avec l'art ASCII et les messages d'avertissement."""
+    jouer_son(SON_ENTRANCE)
     time.sleep(1)
     print(f"{VERT}BIOS v4.02 - Initialisation de la mémoire...", flush=True)
     time.sleep(0.8)
     print("Chargement du noyau COEUS", end="", flush=True)
     time.sleep(random.uniform(0.3, 0.7))
     print(".", end="", flush=True)
-    SON_PRINT.play() 
+    jouer_son(SON_PRINT) 
     time.sleep(random.uniform(0.3, 1.0))
     print(".", end="", flush=True)
-    SON_PRINT.play() 
+    jouer_son(SON_PRINT) 
     time.sleep(random.uniform(0.3, 1.0))
     print(".", end="", flush=True)
-    SON_PRINT.play() 
+    jouer_son(SON_PRINT)
     time.sleep(random.uniform(0.3, 0.7))
-    SON_PRINT.play() 
+    jouer_son(SON_PRINT)
     print(" [OK]", flush=True)
     time.sleep(0.5)
     for ligne in art.splitlines():
         print(ligne, flush=True)
-        SON_PRINT.play()
+        jouer_son(SON_PRINT)
         time.sleep(0.25)
     print("\n")
     slow_print(f"COEUS (version 3.1)", delay=0.03)
@@ -355,10 +376,12 @@ ascii_art = rf"""{VERT}
 
 DEV_MODE = True
 
+saisie = ""
+
 if not DEV_MODE:
     terminal_formating(ascii_art)
 else:
-    SON_ENTRANCE.play()
+    jouer_son(SON_ENTRANCE)
     print(f"{ROUGE_FONCE}===DEV MODE ACTIVÉ : Les erreurs seront affichées dans le terminal. ==={VERT}")
     slow_print(get_prompt())
 
@@ -377,21 +400,21 @@ while True:
         if code in COMMANDS:
             COMMANDS[code](arguments)
         else:
-            SON_ECHEC.play()
+            jouer_son(SON_ECHEC)
             print(f"{ROUGE}ERREUR : '{code}' n'est pas reconnu comme une commande interne.{VERT}")
             
         slow_print(get_prompt())
     except KeyboardInterrupt:
-        SON_ECHEC.play()
+        jouer_son(SON_ECHEC)
         print(f"\n{JAUNE_FONCE} Interruption clavier detectée ! {ROUGE_FONCE}Tapez 'quit' pour quitter le terminal.{VERT}")
         print("\n")
         slow_print(get_prompt())
     except EOFError:
         UTIL.log_erreur(f"Une exception inattendue s'est produite : EOFError")
-        SON_ECHEC.play()
+        jouer_son(SON_ECHEC)
         slow_print("\n" + get_prompt())       
     except Exception as e:
-        UTIL.log_erreur(f"Une exception inattendue s'est produite : {e} sur la saisie '{saisie}'")
+        UTIL.log_critical(f"Une exception inattendue s'est produite : {e} sur la saisie '{saisie}'")
         if DEV_MODE:
             print(f"{ROUGE}===DEV MODE ERREUR python ===")
             traceback.print_exc()
@@ -399,9 +422,7 @@ while True:
             print("\n")
             slow_print(get_prompt())
         else:
-            SON_ECHEC.play()
+            jouer_son(SON_ECHEC)
             print(f"{ROUGE} [KERNEL PANIC: 0x004F] Une erreur interne innatendue s'est produite. Veuillez nous excuser pour la gêne occasionnée.{VERT}")
             print("\n")
             slow_print(get_prompt())
-
-

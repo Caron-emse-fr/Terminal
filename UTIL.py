@@ -21,13 +21,25 @@ logging.basicConfig(
     encoding="utf-8"
 )
 
+def log_debug(message):
+    """Log un message de débogage détaillé dans debug.log."""
+    logging.debug(message)
+
 def log_info(message):
     """Log un message d'information dans le fichier debug.log."""
     logging.info(message)
 
+def log_warning(message):
+    """Log un avertissement (action invalide, accès refusé) dans debug.log."""
+    logging.warning(message)
+
 def log_erreur(message):
-    """Enregistre l'erreur (traceback) dans le fichier debug.log."""
+    """Enregistre une erreur (avec traceback si dans un bloc except) dans debug.log."""
     logging.exception(message)
+
+def log_critical(message):
+    """Log une erreur critique supposée entraîner un arrêt."""
+    logging.critical(message, exc_info=True)
 
 checkpoint = {
     "Asteria": {

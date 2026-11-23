@@ -115,3 +115,12 @@ Traceback (most recent call last):
     est_protege = donnees["protected"]
                   ~~~~~~~^^^^^^^^^^^^^
 KeyError: 'protected'
+2026-11-23 12:09:30,412 - [CRITICAL] - Une exception inattendue s'est produite : 'content' sur la saisie 'read Secret'
+Traceback (most recent call last):
+  File "c:\Users\romai\OneDrive\Documents\Perso\Terminal\main.py", line 397, in <module>
+    COMMANDS[code](arguments)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "c:\Users\romai\OneDrive\Documents\Perso\Terminal\main.py", line 278, in func_read
+    contenu = donnees["content"]
+              ~~~~~~~^^^^^^^^^^^
+KeyError: 'content'
