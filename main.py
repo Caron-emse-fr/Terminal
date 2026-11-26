@@ -162,18 +162,18 @@ def slow_print(text, delay=0.04, frequence=55):
             for f in (0.94, 0.98, 1.02, 1.05)
         ]
 
-        compteur = 0
-        for char in text:
-            print(char, end="", flush=True)
+    compteur = 0
+    for char in text:
+        print(char, end="", flush=True)
 
-            if char not in (" ", "\n", "\t"):
-                if compteur % 3 == 0:
-                    random.choice(sons).play()
-            compteur += 1
+        if char not in (" ", "\n", "\t"):
+            if compteur % 3 == 0:
+                jouer_son(random.choice(sons))
+        compteur += 1
 
-            time.sleep(delay)
+        time.sleep(delay)
 
-        time.sleep(delay * 2)
+    time.sleep(delay * 2)
 
 
 def obtenir_dossier_courant():
@@ -219,12 +219,14 @@ def func_quit(args):
     if reponse == "y":
         print(f"{ROUGE_FONCE}Sortie du terminal...{BLANC}")
         jouer_son(SON_QUIT)
+        UTIL.log_debug("Sortie du terminal par l'utilisateur.")
         time.sleep(4)
         pygame.mixer.quit()
         exit(0)
     else:
         print(f"{ROUGE_FONCE}Annulation de la sortie...{VERT}")
         jouer_son(SON_ECHEC)
+        UTIL.log_debug("Sortie du terminal annulée par l'utilisateur.")
 
 
 def func_ver(args):
@@ -271,6 +273,7 @@ def func_cd(args):
         if len(chemin_actuel) > 1:
             chemin_actuel.pop()
             jouer_son(SON_SUCCES)
+            UTIL.log_debug(f"Changement de répertoire vers : {'\\'.join(chemin_actuel)}")
     else:
         dossier = obtenir_dossier_courant()
         if cible in dossier and "content" not in dossier[cible]:
@@ -281,6 +284,7 @@ def func_cd(args):
             UTIL.log_debug(f"Changement de répertoire vers : {'\\'.join(chemin_actuel)}")
         else:
             print(f"{ROUGE}Le chemin spécifié '{cible}' est introuvable.{VERT}")
+            UTIL.log_warning(f"Commande 'cd' échouée : le chemin '{cible}' est introuvable dans {'\\'.join(chemin_actuel)}")
             jouer_son(SON_ECHEC)
 
 
@@ -324,9 +328,11 @@ def func_read(args):
                     jouer_son(SON_ECHEC)
         else:
             print(f"{ROUGE} '{nom_fichier}' n'est pas un fichier lisible.{VERT}")
+            UTIL.log_warning(f"Commande 'read' échouée : le fichier '{nom_fichier}' n'est pas un fichier lisible.")
             jouer_son(SON_ECHEC)
     else:
         print(f"{ROUGE}Impossible de lire le fichier '{nom_fichier}'.{VERT}")
+        UTIL.log_warning(f"Commande 'read' échouée : le fichier '{nom_fichier}' est introuvable dans {'\\'.join(chemin_actuel)}.")
         jouer_son(SON_ECHEC)
 
 
@@ -398,58 +404,64 @@ ascii_art = rf"""{VERT}
     # @ * '                       ' * @ # ~ - ~ # @ * '           ' * @ #
 """
 
-DEV_MODE = True
+DEV_MODE = UTIL.DEV_MODE
 
 saisie = ""
+UTIL.log_demarrage(DEV_MODE)
 
-if not DEV_MODE:
-    terminal_formating(ascii_art)
-    UTIL.log_info("Terminal démarré en mode normal.")
-else:
-    UTIL.log_info("Terminal démarré en mode développeur.")
-    jouer_son(SON_ENTRANCE)
-    print(f"{ROUGE_FONCE}===DEV MODE ACTIVÉ : Les erreurs seront affichées dans le terminal. ==={VERT}")
-    print(f"{JAUNE_FONCE} APP VERSION : {JAUNE}{UTIL.APP_VERSION}{VERT}")
-    slow_print(get_prompt())
 
-# Boucle principale du terminal
-while True:
-    try:
-        saisie = input().strip()
-        if saisie == "":
+def main():
+    if not DEV_MODE:
+        terminal_formating(ascii_art)
+    else:
+        jouer_son(SON_ENTRANCE)
+        print(f"{ROUGE_FONCE}===DEV MODE ACTIVÉ : Les erreurs seront affichées dans le terminal. ==={VERT}")
+        print(f"{JAUNE_FONCE}APP VERSION : {JAUNE}{UTIL.APP_VERSION}{VERT}")
+        slow_print(get_prompt())
+
+    # Boucle principale du terminal
+    while True:
+        try:
+            saisie = input().strip()
+            if saisie == "":
+                slow_print(get_prompt())
+                continue
+
+            commandes = saisie.split()
+            code = commandes[0].lower()
+            arguments = commandes[1:]
+
+            if code in COMMANDS:
+                COMMANDS[code](arguments)
+            else:
+                jouer_son(SON_ECHEC)
+                print(f"{ROUGE}ERREUR : '{code}' n'est pas reconnu comme une commande interne.{VERT}")
+                UTIL.log_warning(f"Commande inconnue : '{code}'")
             slow_print(get_prompt())
-            continue
-
-        commandes = saisie.split()
-        code = commandes[0].lower()
-        arguments = commandes[1:]
-
-        if code in COMMANDS:
-            COMMANDS[code](arguments)
-        else:
+        except KeyboardInterrupt:
+            UTIL.log_warning("Interruption clavier détectée (Ctrl+C).")
             jouer_son(SON_ECHEC)
-            print(f"{ROUGE}ERREUR : '{code}' n'est pas reconnu comme une commande interne.{VERT}")
-
-        slow_print(get_prompt())
-    except KeyboardInterrupt:
-        jouer_son(SON_ECHEC)
-        print(f"\n{JAUNE_FONCE} Interruption clavier detectée ! {ROUGE_FONCE}Tapez 'quit' pour quitter le terminal.{VERT}")
-        print("\n")
-        slow_print(get_prompt())
-    except EOFError:
-        UTIL.log_erreur("Une exception inattendue s'est produite : EOFError")
-        jouer_son(SON_ECHEC)
-        slow_print("\n" + get_prompt())
-    except Exception as e:
-        UTIL.log_critical(f"Une exception inattendue s'est produite : {e} sur la saisie '{saisie}'")
-        if DEV_MODE:
-            print(f"{ROUGE}===DEV MODE ERREUR python ===")
-            traceback.print_exc()
-            print(f"===FIN DEV MODE ERREUR python ==={VERT}")
+            print(f"\n{JAUNE_FONCE} Interruption clavier detectée ! {ROUGE_FONCE}Tapez 'quit' pour quitter le terminal.{VERT}")
             print("\n")
             slow_print(get_prompt())
-        else:
+        except EOFError:
+            UTIL.log_erreur("Une exception inattendue s'est produite : EOFError")
             jouer_son(SON_ECHEC)
-            print(f"{ROUGE} [KERNEL PANIC: 0x004F] Une erreur interne innatendue s'est produite. Veuillez nous excuser pour la gêne occasionnée.{VERT}")
-            print("\n")
-            slow_print(get_prompt())
+            slow_print("\n" + get_prompt())
+        except Exception as e:
+            UTIL.log_critical(f"Une exception inattendue s'est produite : {e} sur la saisie '{saisie}'")
+            if DEV_MODE:
+                print(f"{ROUGE}===DEV MODE ERREUR python ===")
+                traceback.print_exc()
+                print(f"===FIN DEV MODE ERREUR python ==={VERT}")
+                print("\n")
+                slow_print(get_prompt())
+            else:
+                jouer_son(SON_ECHEC)
+                print(f"{ROUGE} [KERNEL PANIC: 0x004F] Une erreur interne innatendue s'est produite. Veuillez nous excuser pour la gêne occasionnée.{VERT}")
+                print("\n")
+                slow_print(get_prompt())
+
+
+if __name__ == "__main__":
+    main()

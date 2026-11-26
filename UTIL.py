@@ -16,7 +16,9 @@ JAUNE_FONCE = "\033[33m"
 
 # =====================
 
-APP_VERSION = "0.0.13"
+APP_VERSION = "0.0.14"
+
+DEV_MODE = True
 
 ARCHIVE_DIR = "log_archive"
 LOG_FILE = "debug.log"
@@ -59,7 +61,8 @@ logging.basicConfig(
 
 def log_debug(message):
     """Log un message de débogage détaillé dans debug.log."""
-    logging.debug(message)
+    if DEV_MODE:
+        logging.debug(message)
 
 
 def log_info(message):
@@ -80,6 +83,16 @@ def log_erreur(message):
 def log_critical(message):
     """Log une erreur critique supposée entraîner un arrêt."""
     logging.critical(message, exc_info=True)
+
+
+def log_demarrage(dev_mode):
+    """Trace un séparateur visuel dans debug.log à chaque lancement du jeu."""
+    separateur = "=" * 50
+    logging.info(separateur)
+    if dev_mode:
+        logging.info(f"NOUVELLE SESSION - COEUS Terminal v{APP_VERSION} - DEV MODE ACTIVÉ")
+    logging.info(f"NOUVELLE SESSION - COEUS Terminal v{APP_VERSION}")
+    logging.info(separateur)
 
 
 checkpoint = {
