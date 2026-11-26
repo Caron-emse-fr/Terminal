@@ -19,19 +19,22 @@ JAUNE_FONCE = "\033[33m"
 
 # =====================
 
-APP_VERSION = "0.0.19"
+APP_VERSION = "0.0.21"
 
 DEV_MODE = True
 
 ARCHIVE_DIR = "log_archive"
 LOG_FILE = "debug.log"
+OLD_LOG_FILE = "debug.log.old"
 
 
 def verifier_changement_version():
     """Vérifie si ``debug.log`` contient une version différente de l'application.
 
-    Si une version différente est détectée, archive le journal existant et
-    crée un nouveau fichier de journalisation.
+    En mode joueur (``DEV_MODE = False``), déplace le fichier ``debug.log``
+    existant vers ``debug.log.old`` à la racine afin de ne conserver que les
+    deux dernières sessions. En mode développeur (``DEV_MODE = True``),
+    archive ``debug.log`` dans ``log_archive/`` si la version a changé.
 
     Returns:
         bool | None: ``True`` si le journal a été archivé, ``False`` si sa
@@ -39,7 +42,12 @@ def verifier_changement_version():
         vide.
     """
     if not os.path.exists(LOG_FILE) or os.path.getsize(LOG_FILE) == 0:
-        return   # Le fichier n'existe pas, donc pas de changement de version
+        return True  # Le fichier n'existe pas, donc pas de changement de version
+
+    if not DEV_MODE:
+        os.replace(LOG_FILE, OLD_LOG_FILE)
+        return True
+
     version_log = ""
     with open(LOG_FILE, "r", encoding="utf-8") as f:
         for line in f:
