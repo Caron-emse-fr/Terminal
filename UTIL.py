@@ -16,7 +16,7 @@ JAUNE_FONCE = "\033[33m"
 
 # =====================
 
-APP_VERSION = "0.0.11"
+APP_VERSION = "0.0.12"
 
 ARCHIVE_DIR = "log_archive"
 LOG_FILE = "debug.log"
@@ -47,6 +47,12 @@ def verifier_changement_version():
 
 
 verifier_changement_version()
+
+logging.Formatter(
+    fmt='%(asctime)s.%(msecs)03d',
+    datefmt='%Y-%m-%d,%H:%M:%S'
+)
+
 
 logging.basicConfig(
     filename="debug.log",

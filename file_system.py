@@ -11,7 +11,7 @@ notes_txt = {
         f"""{UTIL.VERT}Vestibulum euismod ex sit amet ligula mattis, sit amet malesuada nulla fringilla. Aliquam mattis, arcu ac sodales auctor, felis eros facilisis felis, sed dictum orci dolor lobortis tortor. Aenean nec viverra purus. Duis id tincidunt sapien, eget feugiat tortor. Nullam in dolor quis ex fringilla mattis. Praesent molestie sed augue vel tempor. Suspendisse lacus dui, luctus sed luctus in, vestibulum nec dolor. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Cras imperdiet hendrerit fringilla. Nullam blandit euismod libero, at egestas erat."""
     ),
     "protected": False
-} 
+}
 
 readme_md = {
     "type": "texte",
