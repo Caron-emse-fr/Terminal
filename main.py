@@ -410,7 +410,6 @@ else:
     jouer_son(SON_ENTRANCE)
     print(f"{ROUGE_FONCE}===DEV MODE ACTIVÉ : Les erreurs seront affichées dans le terminal. ==={VERT}")
     print(f"{JAUNE_FONCE} APP VERSION : {JAUNE}{UTIL.APP_VERSION}{VERT}")
-    print("\n")
     slow_print(get_prompt())
 
 # Boucle principale du terminal
