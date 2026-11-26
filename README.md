@@ -54,5 +54,5 @@ python -m pytest
 
 ## Documentation et tutoriel
 
-- Consultez le [tutoriel pas-à-pas](docs/tutorials/tutorial.md) pour prendre en main le terminal.
+- Consultez le [tutoriel pas-à-pas](docs/tutorials/tutoriel_coeus_terminal.md) pour prendre en main le terminal.
 - Ce projet est distribué sous licence [MIT](LICENSE).
