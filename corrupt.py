@@ -1,3 +1,7 @@
+"""
+Module pour l'événement "Corrupt" dans le terminal COEUS. Lorsqu'il est déclenché, il ouvre 10 fenêtres de terminal avec des animations colorées et des messages "RUN" qui se déplacent de manière sinusoïdale à l'écran.
+"""
+# Imports
 import ctypes
 import math
 import os
@@ -23,8 +27,19 @@ COULEURS = [
 RESET = "\033[0m"
 
 
+# Programme
 def placer_fenetre_active(x, y, largeur, hauteur):
-    """Déplace la fenêtre actuellement au premier plan."""
+    """Déplace et redimensionne la fenêtre actuellement au premier plan.
+
+    Args:
+        x: Position horizontale du coin supérieur gauche, en pixels.
+        y: Position verticale du coin supérieur gauche, en pixels.
+        largeur: Largeur souhaitée de la fenêtre, en pixels.
+        hauteur: Hauteur souhaitée de la fenêtre, en pixels.
+
+    Returns:
+        None: Cette fonction modifie directement la position de la fenêtre.
+    """
     user32 = ctypes.WinDLL("user32")
     hwnd = user32.GetForegroundWindow()
     if hwnd:
@@ -33,7 +48,20 @@ def placer_fenetre_active(x, y, largeur, hauteur):
 
 
 def mode_enfant(index_couleur, x, y, largeur, hauteur, vitesse_onde):
-    """Exécuté dans chacun des 10 terminaux avec une vague sinusoïdale."""
+    """Affiche en continu une animation sinusoïdale dans un terminal enfant.
+
+    Args:
+        index_couleur: Index de la couleur à utiliser dans ``COULEURS``.
+        x: Position horizontale de la fenêtre, en pixels.
+        y: Position verticale de la fenêtre, en pixels.
+        largeur: Largeur de la fenêtre, en pixels.
+        hauteur: Hauteur de la fenêtre, en pixels.
+        vitesse_onde: Incrément appliqué à l'angle de l'animation à chaque
+            image.
+
+    Returns:
+        None: L'animation s'exécute jusqu'à une interruption clavier.
+    """
     os.system("")  # Active les couleurs ANSI
     ctypes.windll.kernel32.SetConsoleTitleW("RUNRUNRUNRUNRUNRUNRUNRUNRUNRUNRUNRUNRUNRUNRUNRUNRUNRUNRUNRUNRUNRUNRUNRUNRUN")
     time.sleep(0.25)
@@ -58,7 +86,12 @@ def mode_enfant(index_couleur, x, y, largeur, hauteur, vitesse_onde):
 
 
 def mode_principal():
-    """Place les 10 fenêtres aléatoirement sur toute la surface de l'écran."""
+    """Lance dix terminaux enfants répartis aléatoirement sur l'écran.
+
+    Returns:
+        None: Les processus enfants sont lancés et le checkpoint est marqué
+        comme déclenché.
+    """
     user32 = ctypes.WinDLL("user32")
     ecran_w = user32.GetSystemMetrics(0)
     ecran_h = user32.GetSystemMetrics(1)
@@ -97,7 +130,14 @@ def mode_principal():
 
 
 def lancer():
-    """Lance le mode principal ou enfant selon les arguments."""
+    """Lance le mode enfant si les paramètres correspondants sont fournis.
+
+    Sans les six paramètres attendus par le mode enfant, lance le mode
+    principal.
+
+    Returns:
+        None: Le mode sélectionné est exécuté sans valeur de retour.
+    """
     if len(sys.argv) == 7:
         _, arg_idx, arg_x, arg_y, arg_w, arg_h, arg_vitesse = sys.argv
         mode_enfant(

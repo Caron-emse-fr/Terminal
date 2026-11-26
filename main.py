@@ -1,3 +1,9 @@
+"""
+Module principal du jeu narratif COEUS Terminal.
+
+Gère l'interface en ligne de commande rétro, la synthèse audio des années 90,
+la navigation dans le système de fichiers virtuel et les commandes utilisateur.
+"""
 # Imports
 import time
 import random
@@ -26,6 +32,14 @@ def creer_son_pc_90s(frequence=125, duree_sec=0.075, volume=0.35):
     Génère un son grave, très étouffé et chaud façon haut-parleur interne
     de vieux PC des années 90-2000.
     Crée un standard pour les sons du terminal.
+
+    Args:
+        frequence: Fréquence initiale du son, en hertz.
+        duree_sec: Durée du son, en secondes.
+        volume: Niveau de volume appliqué au signal généré.
+
+    Returns:
+        pygame.mixer.Sound: Son généré à partir du signal audio synthétisé.
     """
     sample_rate = 44100
     n_samples = int(sample_rate * duree_sec)
@@ -81,7 +95,11 @@ JAUNE_FONCE = UTIL.JAUNE_FONCE
 
 
 def init_audio():
-    """Initialise le mixer pygame uniquement s'il ne l'est pas déjà."""
+    """Initialise le mixer pygame uniquement s'il ne l'est pas déjà.
+
+    Returns:
+        None: Met à jour ``AUDIO_ACTIF`` en cas d'échec d'initialisation.
+    """
     global AUDIO_ACTIF
     try:
         if not pygame.mixer.get_init():
@@ -93,7 +111,16 @@ def init_audio():
 
 
 def assembler_jingle(liste_notes):
-    """Assemble plusieurs appels à creer_son_pc_90s en un seul Sound pygame."""
+    """Assemble plusieurs sons synthétisés en un seul jingle pygame.
+
+    Args:
+        liste_notes: Séquence de triplets ``(fréquence, durée, volume)``,
+            un triplet par note du jingle.
+
+    Returns:
+        pygame.mixer.Sound | None: Jingle assemblé, ou ``None`` si l'audio
+        n'est pas actif.
+    """
     init_audio()
     if not AUDIO_ACTIF:
         return None  # Retourne None si l'audio n'est pas actif
@@ -105,7 +132,14 @@ def assembler_jingle(liste_notes):
 
 
 def jouer_son(son):
-    """Joue un son pygame si l'audio est actif."""
+    """Joue un son pygame lorsque l'audio est actif.
+
+    Args:
+        son: Son pygame à jouer, ou ``None`` auquel cas rien n'est joué.
+
+    Returns:
+        None: La lecture est déclenchée sans attendre sa fin.
+    """
     if AUDIO_ACTIF and son is not None:
         son.play()
 
@@ -151,7 +185,16 @@ chemin_actuel = ["C:", "Users", "Damian"]
 
 
 def slow_print(text, delay=0.04, frequence=55):
-    """Affiche le texte caractère par caractère avec un délai et un son de fond."""
+    """Affiche un texte caractère par caractère avec un délai et un son.
+
+    Args:
+        text: Texte à afficher.
+        delay: Pause en secondes entre les caractères.
+        frequence: Fréquence de base, en hertz, des sons d'accompagnement.
+
+    Returns:
+        None: Le texte est écrit directement dans le terminal.
+    """
     if AUDIO_ACTIF:
         init_audio()
         # Légères variations graves pour imiter l'électronique analogique instable
@@ -177,7 +220,11 @@ def slow_print(text, delay=0.04, frequence=55):
 
 
 def obtenir_dossier_courant():
-    """Navigue dans SYSTEME_FICHIERS selon chemin_actuel."""
+    """Récupère le dossier virtuel désigné par ``chemin_actuel``.
+
+    Returns:
+        dict: Contenu du dossier courant dans ``SYSTEME_FICHIERS``.
+    """
     dossier = SYSTEME_FICHIERS
     for etape in chemin_actuel:
         dossier = dossier[etape]
@@ -185,14 +232,25 @@ def obtenir_dossier_courant():
 
 
 def get_prompt():
-    """Génère dynamiquement 'C:\\Users\\Damian> '."""
+    """Génère l'invite correspondant au chemin virtuel courant.
+
+    Returns:
+        str: Chemin courant suivi du marqueur ``"> "``.
+    """
     return "\\".join(chemin_actuel) + "> "
 
 
 # Fonctions terminal
 
 def func_help(args):
-    """INGAME: Affiche l'aide du terminal."""
+    """FONCTION IN GAME : Affiche l'aide des commandes du terminal.
+
+    Args:
+        args: Arguments supplémentaires de la commande, ignorés.
+
+    Returns:
+        None: L'aide est affichée directement dans le terminal.
+    """
     UTIL.log_info("Commande 'help' exécutée.")
     luck = random.randint(1, 100)
     if luck == 42:
@@ -211,7 +269,15 @@ def func_help(args):
 
 
 def func_quit(args):
-    """INGAME: Quitte le terminal."""
+    """FONCTION IN GAME : Demande confirmation avant de quitter le terminal.
+
+    Args:
+        args: Arguments supplémentaires de la commande, ignorés.
+
+    Returns:
+        None: La fonction quitte le processus si l'utilisateur confirme;
+        sinon, elle reprend le terminal.
+    """
     UTIL.log_info("Commande 'quit' exécutée.")
     jouer_son(SON_PRINT)
     print(f"{JAUNE}Voulez-vous vraiment quitter le terminal ? (y/n) {VERT}", end="")
@@ -230,7 +296,14 @@ def func_quit(args):
 
 
 def func_ver(args):
-    """INGAME: Affiche la version du système."""
+    """FONCTION IN GAME : Affiche les informations de version du système.
+
+    Args:
+        args: Arguments supplémentaires de la commande, ignorés.
+
+    Returns:
+        None: Les informations sont affichées directement dans le terminal.
+    """
     UTIL.log_info("Commande 'ver' exécutée.")
     jouer_son(SON_SUCCES)
     print("""
@@ -243,7 +316,14 @@ def func_ver(args):
 
 
 def func_ls(args):
-    """INGAME: Liste le contenu du dossier actuel."""
+    """FONCTION IN GAME : Affiche les fichiers et dossiers visibles du dossier courant.
+
+    Args:
+        args: Arguments supplémentaires de la commande, ignorés.
+
+    Returns:
+        None: Le contenu du dossier est affiché directement dans le terminal.
+    """
     UTIL.log_info("Commande 'ls' exécutée.")
     jouer_son(SON_SUCCES)
     dossier = obtenir_dossier_courant()
@@ -261,7 +341,15 @@ def func_ls(args):
 
 
 def func_cd(args):
-    """INGAME: Change de répertoire."""
+    """FONCTION IN GAME : Change le répertoire virtuel courant.
+
+    Args:
+        args: Arguments de la commande; le premier élément est le nom du
+            dossier cible ou ``".."`` pour remonter d'un niveau.
+
+    Returns:
+        None: Met à jour ``chemin_actuel`` ou affiche un message d'erreur.
+    """
     UTIL.log_info(f"Commande 'cd' exécutée avec les arguments : {args}")
     if not args:
         jouer_son(SON_PRINT)
@@ -289,7 +377,16 @@ def func_cd(args):
 
 
 def func_read(args):
-    """INGAME: Lit le contenu d'un fichier"""
+    """FONCTION IN GAME : Affiche le contenu d'un fichier du dossier virtuel courant.
+
+    Args:
+        args: Arguments de la commande; le premier élément est le nom du
+            fichier à lire.
+
+    Returns:
+        None: Le contenu, une demande de mot de passe ou un message d'erreur
+        est affiché directement dans le terminal.
+    """
     UTIL.log_info(f"Commande 'read' exécutée avec les arguments : {args}")
     if not args:
         print(f"{JAUNE}Usage : read <fichier>{VERT}")
@@ -349,7 +446,14 @@ COMMANDS = {
 
 
 def terminal_formating(art):
-    """Initialise le terminal avec l'art ASCII et les messages d'avertissement."""
+    """Présente l'écran de démarrage du terminal.
+
+    Args:
+        art: Illustration ASCII affichée pendant l'initialisation.
+
+    Returns:
+        None: La séquence de démarrage est affichée et jouée directement.
+    """
     jouer_son(SON_ENTRANCE)
     time.sleep(1)
     print(f"{VERT}BIOS v4.02 - Initialisation de la mémoire...", flush=True)
@@ -408,6 +512,15 @@ DEV_MODE = UTIL.DEV_MODE
 
 
 def main():
+    """Démarre la session interactive du terminal COEUS.
+
+    Initialise le journal de session puis traite les commandes jusqu'à la
+    fermeture du processus.
+
+    Returns:
+        None: La fonction maintient la boucle interactive et n'a pas de valeur
+        de retour.
+    """
     saisie = ""
     UTIL.log_demarrage(DEV_MODE)
 

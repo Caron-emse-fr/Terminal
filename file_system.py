@@ -1,3 +1,6 @@
+"""
+Module représentant le contenu des éléments du système de fichiers virtuel du terminal COEUS. Contient les différents fichiers textes et leurs propriétés.
+"""
 # Imports
 import UTIL
 

@@ -1,3 +1,6 @@
+"""
+Module représentant le système de fichiers virtuel du terminal COEUS. L'entière arborescence des dossiers ainsi que le "lien" vers leur contenu dans "file_system.py"
+"""
 import file_system
 
 SYSTEME_FICHIERS = {

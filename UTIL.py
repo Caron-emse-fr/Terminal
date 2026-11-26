@@ -1,3 +1,6 @@
+"""
+Module utilitaire pour le terminal COEUS. Contient des fonctions de journalisation, de gestion des versions et de configuration du mode développeur.
+"""
 # imports
 import os
 import corrupt
@@ -16,7 +19,7 @@ JAUNE_FONCE = "\033[33m"
 
 # =====================
 
-APP_VERSION = "0.0.16"
+APP_VERSION = "0.0.19"
 
 DEV_MODE = True
 
@@ -25,7 +28,16 @@ LOG_FILE = "debug.log"
 
 
 def verifier_changement_version():
-    """Verifie si le fichier debug.log contient une version différente"""
+    """Vérifie si ``debug.log`` contient une version différente de l'application.
+
+    Si une version différente est détectée, archive le journal existant et
+    crée un nouveau fichier de journalisation.
+
+    Returns:
+        bool | None: ``True`` si le journal a été archivé, ``False`` si sa
+        version est identique, ou ``None`` si le fichier n'existe pas ou est
+        vide.
+    """
     if not os.path.exists(LOG_FILE) or os.path.getsize(LOG_FILE) == 0:
         return   # Le fichier n'existe pas, donc pas de changement de version
     version_log = ""
@@ -42,13 +54,12 @@ def verifier_changement_version():
         archive_path = os.path.join(ARCHIVE_DIR, archive_name)
         os.rename(LOG_FILE, archive_path)
         # Crée un nouveau fichier debug.log avec la nouvelle version
-        with open(LOG_FILE, "w", encoding="utf-8") as f:
-            f.write(f"=== Nouveau fichier debug.log créé pour la version {APP_VERSION} ===\n")
         return True
     return False
 
 
-verifier_changement_version()
+nouveau_fichier = verifier_changement_version()
+
 
 logging.basicConfig(
     filename="debug.log",
@@ -59,34 +70,82 @@ logging.basicConfig(
 )
 
 
+if nouveau_fichier:
+    logging.info(f"=== Nouveau fichier {LOG_FILE} créé pour la version {APP_VERSION} ===")
+
+
 def log_debug(message):
-    """Log un message de débogage détaillé dans debug.log."""
+    """Écrit un message de débogage dans le journal en mode développeur.
+
+    Args:
+        message: Texte du message à journaliser.
+
+    Returns:
+        None: Le message est écrit uniquement si ``DEV_MODE`` est actif.
+    """
     if DEV_MODE:
         logging.debug(message)
 
 
 def log_info(message):
-    """Log un message d'information dans le fichier debug.log."""
+    """Écrit un message d'information dans le journal.
+
+    Args:
+        message: Texte du message à journaliser.
+
+    Returns:
+        None: Le message est transmis au système de journalisation.
+    """
     logging.info(message)
 
 
 def log_warning(message):
-    """Log un avertissement (action invalide, accès refusé) dans debug.log."""
+    """Écrit un avertissement dans le journal.
+
+    Args:
+        message: Texte décrivant l'avertissement.
+
+    Returns:
+        None: L'avertissement est transmis au système de journalisation.
+    """
     logging.warning(message)
 
 
 def log_erreur(message):
-    """Enregistre une erreur (avec traceback si dans un bloc except) dans debug.log."""
+    """Écrit une erreur dans le journal, avec l'exception active éventuelle.
+
+    Args:
+        message: Texte décrivant l'erreur.
+
+    Returns:
+        None: L'erreur et, si disponible, les informations d'exception sont
+        transmises au système de journalisation.
+    """
     logging.exception(message)
 
 
 def log_critical(message):
-    """Log une erreur critique supposée entraîner un arrêt."""
+    """Écrit une erreur critique dans le journal avec les détails d'exception.
+
+    Args:
+        message: Texte décrivant l'erreur critique.
+
+    Returns:
+        None: Le message est transmis au système de journalisation.
+    """
     logging.critical(message, exc_info=True)
 
 
 def log_demarrage(dev_mode):
-    """Trace un séparateur visuel dans debug.log à chaque lancement du jeu."""
+    """Écrit un séparateur et les informations de démarrage dans le journal.
+
+    Args:
+        dev_mode: Indique si la session est lancée en mode développeur.
+
+    Returns:
+        None: Les informations de session sont transmises au système de
+        journalisation.
+    """
     separateur = "=" * 50
     logging.info(separateur)
     if dev_mode:
