@@ -1,9 +1,6 @@
-### Version 0.0.11
-
-## Imports
+# Imports
 import time
 import random
-import file_system
 import os
 import UTIL
 import math
@@ -21,54 +18,57 @@ signal.signal(signal.SIGINT, signal.SIG_IGN)  # Ignore Ctrl+C
 
 AUDIO_ACTIF = True
 
-##
+# Audio
+
+
 def creer_son_pc_90s(frequence=125, duree_sec=0.075, volume=0.35):
-  """
+    """
     Génère un son grave, très étouffé et chaud façon haut-parleur interne
     de vieux PC des années 90-2000.
     Crée un standard pour les sons du terminal.
     """
-  sample_rate = 44100
-  n_samples = int(sample_rate * duree_sec)
-  buf = array.array("h")
+    sample_rate = 44100
+    n_samples = int(sample_rate * duree_sec)
+    buf = array.array("h")
 
-  # Deux étages de filtrage passe-bas pour un son bien sourd ("derrière un boîtier")
-  filtre_1 = 0.0
-  filtre_2 = 0.0
-  phase = 0.0
+    # Deux étages de filtrage passe-bas pour un son bien sourd ("derrière un boîtier")
+    filtre_1 = 0.0
+    filtre_2 = 0.0
+    phase = 0.0
 
-  for x in range(n_samples):
-    t = x / n_samples
+    for x in range(n_samples):
+        t = x / n_samples
 
-    # 1. Enveloppe douce : attaque feutrée (12%) et relâchement rond (zéro clic)
-    if t < 0.12:
-      enveloppe = (t / 0.12) ** 1.5
-    else:
-      enveloppe = (1.0 - (t - 0.12) / 0.88) ** 2.2
+        # 1. Enveloppe douce : attaque feutrée (12%) et relâchement rond (zéro clic)
+        if t < 0.12:
+            enveloppe = (t / 0.12) ** 1.5
+        else:
+            enveloppe = (1.0 - (t - 0.12) / 0.88) ** 2.2
 
-    # 2. Légère chute de fréquence (pitch drop) : donne l'effet "doum" sourd
-    freq_actuelle = frequence * (1.0 - 0.18 * t)
-    phase += 2 * math.pi * freq_actuelle / sample_rate
+        # 2. Légère chute de fréquence (pitch drop) : donne l'effet "doum" sourd
+        freq_actuelle = frequence * (1.0 - 0.18 * t)
+        phase += 2 * math.pi * freq_actuelle / sample_rate
 
-    # 3. Onde hybride (sinus + onde carrée douce façon vieux PC speaker)
-    sinus = math.sin(phase)
-    carre_doux = math.tanh(2.5 * sinus)  # Onde carrée arrondie sans agressivité
+        # 3. Onde hybride (sinus + onde carrée douce façon vieux PC speaker)
+        sinus = math.sin(phase)
+        carre_doux = math.tanh(2.5 * sinus)  # Onde carrée arrondie sans agressivité
 
-    # 4. Double filtre passe-bas très prononcé (étouffe complètement les aigus)
-    filtre_1 = 0.92 * filtre_1 + 0.05 * carre_doux
-    filtre_2 = 0.90 * filtre_2 + 0.10 * filtre_1
+        # 4. Double filtre passe-bas très prononcé (étouffe complètement les aigus)
+        filtre_1 = 0.92 * filtre_1 + 0.05 * carre_doux
+        filtre_2 = 0.90 * filtre_2 + 0.10 * filtre_1
 
-    # 5. Micro-quantification Lo-Fi (effet DAC années 90)
-    signal_lofi = round(filtre_2 * 32) / 32
+        # 5. Micro-quantification Lo-Fi (effet DAC années 90)
+        signal_lofi = round(filtre_2 * 32) / 32
 
-    valeur = int(32767 * volume * enveloppe * signal_lofi * 2.2)
-    # Sécurité anti-saturation
-    valeur = max(-32767, min(32767, valeur))
-    buf.append(valeur)
+        valeur = int(32767 * volume * enveloppe * signal_lofi * 2.2)
+        # Sécurité anti-saturation
+        valeur = max(-32767, min(32767, valeur))
+        buf.append(valeur)
 
-  return pygame.mixer.Sound(buffer=buf)
+    return pygame.mixer.Sound(buffer=buf)
 
-## Couleurs 
+
+# Couleurs
 VERT = UTIL.VERT
 ROUGE = UTIL.ROUGE
 JAUNE = UTIL.JAUNE
@@ -77,35 +77,40 @@ VERT_FONCE = UTIL.VERT_FONCE
 ROUGE_FONCE = UTIL.ROUGE_FONCE
 JAUNE_FONCE = UTIL.JAUNE_FONCE
 
-## Sons
+# Sons
+
+
 def init_audio():
-  """Initialise le mixer pygame uniquement s'il ne l'est pas déjà."""
-  global AUDIO_ACTIF
-  try:
+    """Initialise le mixer pygame uniquement s'il ne l'est pas déjà."""
+    global AUDIO_ACTIF
+    try:
         if not pygame.mixer.get_init():
             pygame.mixer.init(frequency=44100, size=-16, channels=1, buffer=512)
-  except pygame.error as e:
+    except pygame.error as e:
         print(f"Erreur lors de l'initialisation du son: {e}")
         UTIL.log_erreur(f"Erreur lors de l'initialisation du son: {e}")
         AUDIO_ACTIF = False
 
+
 def assembler_jingle(liste_notes):
-  """Assemble plusieurs appels à creer_son_pc_90s en un seul Sound pygame."""
-  init_audio()
-  if not AUDIO_ACTIF:
-      return None  # Retourne None si l'audio n'est pas actif
-  raw_total = bytearray()
-  for freq, duree, vol in liste_notes:
-    son = creer_son_pc_90s(frequence=freq, duree_sec=duree, volume=vol)
-    raw_total.extend(son.get_raw())
-  return pygame.mixer.Sound(buffer=bytes(raw_total))
+    """Assemble plusieurs appels à creer_son_pc_90s en un seul Sound pygame."""
+    init_audio()
+    if not AUDIO_ACTIF:
+        return None  # Retourne None si l'audio n'est pas actif
+    raw_total = bytearray()
+    for freq, duree, vol in liste_notes:
+        son = creer_son_pc_90s(frequence=freq, duree_sec=duree, volume=vol)
+        raw_total.extend(son.get_raw())
+    return pygame.mixer.Sound(buffer=bytes(raw_total))
+
 
 def jouer_son(son):
-  """Joue un son pygame si l'audio est actif."""
-  if AUDIO_ACTIF and son is not None:
-      son.play()
+    """Joue un son pygame si l'audio est actif."""
+    if AUDIO_ACTIF and son is not None:
+        son.play()
 
-# Pré-génération des deux jingles 
+
+# Pré-génération des jingles
 SON_SUCCES = assembler_jingle([
     (145, 0.09, 0.25),  # Note 1 : courte et grave
     (215, 0.18, 0.25),  # Note 2 : plus haute et posée ("doum-DOUM !")
@@ -120,14 +125,14 @@ SON_ENTRANCE = assembler_jingle([
     (138, 0.16, 0.42),  # Note 2 : Do#
     (165, 0.16, 0.45),  # Note 3 : Mi
     (220, 0.41, 0.48),  # Note 4 : La à l'octave, plus longue ("BOUUUM...")
-    (1,1,0.0),  # Pause
-    (290, 0.21, 0.50),  
+    (1, 1, 0.0),  # Pause
+    (290, 0.21, 0.50),
 ])
 SON_QUIT = assembler_jingle([
     (230, 2.5, 0.15),
-    (150, 1.3, 0.15), 
+    (150, 1.3, 0.15),
     (80, 1.5, 0.15),
-]) 
+])
 
 SON_PRINT = assembler_jingle([
     (55, 0.05, 0.15),
@@ -136,37 +141,39 @@ SON_EVIL = assembler_jingle([
     (55, 2.0, 0.15),
 ])
 
-## Systeme Fichier (placé avant l'affichage pour que get_prompt() fonctionne dès le début)
+# Systeme Fichier (placé avant l'affichage pour que get_prompt() fonctionne dès le début)
 
 SYSTEME_FICHIERS = folders.SYSTEME_FICHIERS
 
 chemin_actuel = ["C:", "Users", "Damian"]
 
-## Fonctions outil
+# Fonctions outil
+
+
 def slow_print(text, delay=0.04, frequence=55):
-  """Affiche le texte caractère par caractère avec un délai et un son de fond."""
-  if AUDIO_ACTIF:
-    init_audio()
-    # Légères variations graves pour imiter l'électronique analogique instable
-    sons = [
-      creer_son_pc_90s(
-          frequence=frequence * f, duree_sec=delay * 2, volume=0.05
-      )
-      for f in (0.94, 0.98, 1.02, 1.05)
-    ]
+    """Affiche le texte caractère par caractère avec un délai et un son de fond."""
+    if AUDIO_ACTIF:
+        init_audio()
+        # Légères variations graves pour imiter l'électronique analogique instable
+        sons = [
+            creer_son_pc_90s(
+                frequence=frequence * f, duree_sec=delay * 2, volume=0.05
+            )
+            for f in (0.94, 0.98, 1.02, 1.05)
+        ]
 
-    compteur = 0
-    for char in text:
-        print(char, end="", flush=True)
+        compteur = 0
+        for char in text:
+            print(char, end="", flush=True)
 
-        if char not in (" ", "\n", "\t"):
-            if compteur % 3 == 0:
-                random.choice(sons).play()
-        compteur += 1
+            if char not in (" ", "\n", "\t"):
+                if compteur % 3 == 0:
+                    random.choice(sons).play()
+            compteur += 1
 
-        time.sleep(delay)
+            time.sleep(delay)
 
-    time.sleep(delay * 2)
+        time.sleep(delay * 2)
 
 
 def obtenir_dossier_courant():
@@ -176,15 +183,17 @@ def obtenir_dossier_courant():
         dossier = dossier[etape]
     return dossier
 
+
 def get_prompt():
     """Génère dynamiquement 'C:\\Users\\Damian> '."""
     return "\\".join(chemin_actuel) + "> "
 
 
-## Fonctions terminal
+# Fonctions terminal
 
 def func_help(args):
     """INGAME: Affiche l'aide du terminal."""
+    UTIL.log_info("Commande 'help' exécutée.")
     luck = random.randint(1, 100)
     if luck == 42:
         jouer_son(SON_EVIL)
@@ -200,8 +209,10 @@ def func_help(args):
         - quit          : Quitte le terminal
         """)
 
+
 def func_quit(args):
     """INGAME: Quitte le terminal."""
+    UTIL.log_info("Commande 'quit' exécutée.")
     jouer_son(SON_PRINT)
     print(f"{JAUNE}Voulez-vous vraiment quitter le terminal ? (y/n) {VERT}", end="")
     reponse = input().strip().lower()
@@ -209,31 +220,36 @@ def func_quit(args):
         print(f"{ROUGE_FONCE}Sortie du terminal...{BLANC}")
         jouer_son(SON_QUIT)
         time.sleep(4)
+        pygame.mixer.quit()
         exit(0)
     else:
         print(f"{ROUGE_FONCE}Annulation de la sortie...{VERT}")
         jouer_son(SON_ECHEC)
 
+
 def func_ver(args):
     """INGAME: Affiche la version du système."""
+    UTIL.log_info("Commande 'ver' exécutée.")
     jouer_son(SON_SUCCES)
-    print(f"""
+    print("""
     Bios version 4.02
     Kernel type : COEUS v.3.1
     Kernel build : 2003-11-26
     Proprietary software - All rights reserved
-    Copyright (c) 1998-2003 Titanus Corporation. 
+    Copyright (c) 1998-2003 Titanus Corporation.
     """)
+
 
 def func_ls(args):
     """INGAME: Liste le contenu du dossier actuel."""
+    UTIL.log_info("Commande 'ls' exécutée.")
     jouer_son(SON_SUCCES)
     dossier = obtenir_dossier_courant()
     print(f"\n Répertoire de {'\\'.join(chemin_actuel)}\n")
     for nom, contenu in dossier.items():
         if isinstance(contenu, dict) and contenu.get("hidden", False):
             continue  # Ignore les dossiers cachés
-        if nom =="hidden":
+        if nom == "hidden":
             continue  # Ignore le dossier "Hidden"
         if "content" not in contenu:
             print(f"  <DIR>          {nom}")
@@ -241,8 +257,10 @@ def func_ls(args):
             print(f"                 {nom}")
     print("")
 
+
 def func_cd(args):
     """INGAME: Change de répertoire."""
+    UTIL.log_info(f"Commande 'cd' exécutée avec les arguments : {args}")
     if not args:
         jouer_son(SON_PRINT)
         print(f"{JAUNE}Usage : cd <dossier> ou cd ..{VERT}")
@@ -259,13 +277,16 @@ def func_cd(args):
             chemin_actuel.append(cible)
             jouer_son(SON_SUCCES)
             if cible in UTIL.checkpoint.keys() and UTIL.checkpoint[cible]["type"] == "dossier" and not UTIL.checkpoint[cible]["happened"]:
-                UTIL.checkpoint[cible]["event"]()  
+                UTIL.checkpoint[cible]["event"]()
+            UTIL.log_debug(f"Changement de répertoire vers : {'\\'.join(chemin_actuel)}")
         else:
             print(f"{ROUGE}Le chemin spécifié '{cible}' est introuvable.{VERT}")
             jouer_son(SON_ECHEC)
 
+
 def func_read(args):
     """INGAME: Lit le contenu d'un fichier"""
+    UTIL.log_info(f"Commande 'read' exécutée avec les arguments : {args}")
     if not args:
         print(f"{JAUNE}Usage : read <fichier>{VERT}")
         return
@@ -275,11 +296,11 @@ def func_read(args):
 
     if nom_fichier in dossier:
         if isinstance(dossier[nom_fichier], dict) and "content" in dossier[nom_fichier]:
-            donnees = dossier[nom_fichier] 
+            donnees = dossier[nom_fichier]
             contenu = donnees["content"]
             est_protege = donnees["protected"]
             if est_protege and "password" not in donnees:
-                est_protege = False  
+                est_protege = False
             if not est_protege:
                 jouer_son(SON_SUCCES)
                 print(f"\n--- {nom_fichier} ---")
@@ -289,16 +310,17 @@ def func_read(args):
                 bon_mdp = donnees["password"]
                 jouer_son(SON_PRINT)
                 mot_de_passe = input(f"{JAUNE}Ce fichier est protégé. Veuillez entrer le mot de passe : {VERT}").strip()
-                
+
                 if mot_de_passe == bon_mdp:
                     jouer_son(SON_SUCCES)
                     print(f"\n--- {nom_fichier} ---")
                     print(contenu)
                     print("-" * (len(nom_fichier) + 8) + "\n")
                     donnees["protected"] = False  # Déprotéger le fichier après lecture
-                    dossier[nom_fichier] = donnees 
+                    dossier[nom_fichier] = donnees
                 else:
-                    print(f"{ROUGE}Mot de passe incorrect. Accès refusé.{VERT}")  
+                    UTIL.log_warning(f"Mot de passe incorrect pour le fichier '{nom_fichier}', mot de passe entré : {mot_de_passe}.")
+                    print(f"{ROUGE}Mot de passe incorrect. Accès refusé.{VERT}")
                     jouer_son(SON_ECHEC)
         else:
             print(f"{ROUGE} '{nom_fichier}' n'est pas un fichier lisible.{VERT}")
@@ -317,7 +339,8 @@ COMMANDS = {
     "read": func_read
 }
 
-## Affichage dans le terminal
+# Affichage dans le terminal
+
 
 def terminal_formating(art):
     """Initialise le terminal avec l'art ASCII et les messages d'avertissement."""
@@ -328,10 +351,10 @@ def terminal_formating(art):
     print("Chargement du noyau COEUS", end="", flush=True)
     time.sleep(random.uniform(0.3, 0.7))
     print(".", end="", flush=True)
-    jouer_son(SON_PRINT) 
+    jouer_son(SON_PRINT)
     time.sleep(random.uniform(0.3, 1.0))
     print(".", end="", flush=True)
-    jouer_son(SON_PRINT) 
+    jouer_son(SON_PRINT)
     time.sleep(random.uniform(0.3, 1.0))
     print(".", end="", flush=True)
     jouer_son(SON_PRINT)
@@ -344,9 +367,9 @@ def terminal_formating(art):
         jouer_son(SON_PRINT)
         time.sleep(0.25)
     print("\n")
-    slow_print(f"COEUS (version 3.1)", delay=0.03)
+    slow_print("COEUS (version 3.1)", delay=0.03)
     print("\n")
-    slow_print(f"(c) 1998-2003 Titanus Corporation. All rights reserved.",delay=0.03)
+    slow_print("(c) 1998-2003 Titanus Corporation. All rights reserved.", delay=0.03)
     print("\n")
     slow_print(f"{JAUNE}Tapez 'help' pour obtenir la liste des commandes disponibles.{VERT}", delay=0.03)
     print("\n")
@@ -357,6 +380,7 @@ def terminal_formating(art):
     slow_print(f"{JAUNE_FONCE} Je vous rappelle que le raccourcis CTRL+C est désactivé dans ce terminal, pour copier ou coller du texte, selectionnez-le et faites clic droit. {VERT}", delay=0.01)
     print("\n")
     slow_print(get_prompt(), delay=0.06)
+
 
 ascii_art = rf"""{VERT}
           . - ~ * # @ # * ~ - .
@@ -380,29 +404,33 @@ saisie = ""
 
 if not DEV_MODE:
     terminal_formating(ascii_art)
+    UTIL.log_info("Terminal démarré en mode normal.")
 else:
+    UTIL.log_info("Terminal démarré en mode développeur.")
     jouer_son(SON_ENTRANCE)
     print(f"{ROUGE_FONCE}===DEV MODE ACTIVÉ : Les erreurs seront affichées dans le terminal. ==={VERT}")
+    print(f"{JAUNE_FONCE} APP VERSION : {JAUNE}{UTIL.APP_VERSION}{VERT}")
+    print("\n")
     slow_print(get_prompt())
 
-## Boucle principale du terminal
+# Boucle principale du terminal
 while True:
     try:
         saisie = input().strip()
         if saisie == "":
             slow_print(get_prompt())
             continue
-        
+
         commandes = saisie.split()
         code = commandes[0].lower()
         arguments = commandes[1:]
-        
+
         if code in COMMANDS:
             COMMANDS[code](arguments)
         else:
             jouer_son(SON_ECHEC)
             print(f"{ROUGE}ERREUR : '{code}' n'est pas reconnu comme une commande interne.{VERT}")
-            
+
         slow_print(get_prompt())
     except KeyboardInterrupt:
         jouer_son(SON_ECHEC)
@@ -410,9 +438,9 @@ while True:
         print("\n")
         slow_print(get_prompt())
     except EOFError:
-        UTIL.log_erreur(f"Une exception inattendue s'est produite : EOFError")
+        UTIL.log_erreur("Une exception inattendue s'est produite : EOFError")
         jouer_son(SON_ECHEC)
-        slow_print("\n" + get_prompt())       
+        slow_print("\n" + get_prompt())
     except Exception as e:
         UTIL.log_critical(f"Une exception inattendue s'est produite : {e} sur la saisie '{saisie}'")
         if DEV_MODE:

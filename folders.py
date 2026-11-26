@@ -3,7 +3,7 @@ import file_system
 SYSTEME_FICHIERS = {
     "C:": {
         "Users": {
-            "invite":{
+            "invite": {
                 "welcome.txt": file_system.welcome_txt,
                 "log-inside.txt": file_system.log_inside_txt,
             },
@@ -15,14 +15,13 @@ SYSTEME_FICHIERS = {
                     "secrets.txt": file_system.secrets_txt,
                     "Asteria": file_system.asteria_secret_txt,
                 },
-                "Asteria":{
-                    "hidden":True,
+                "Asteria": {
+                    "hidden": True,
                     "changelog.txt": file_system.changelog_txt,
                 }
             },
             "Hakim": {
-              "hidden": True,
-
+                "hidden": True,
             },
         }
     }

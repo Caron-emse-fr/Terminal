@@ -7,7 +7,7 @@
     "python.analysis.extraPaths": [
         "",
         "c:\\Users\\romai\\.vscode\\extensions\\wmerkens.vscode-circuitpython-v2-0.2.9\\stubs",
-        "c:\\Users\\romai\\AppData\\Roaming\\Code\\User\\globalStorage\\wmerkens.vscode-circuitpython-v2\\bundle\\20261121\\adafruit-circuitpython-bundle-py-20261121\\lib"
+        "c:\\Users\\romai\\AppData\\Roaming\\Code\\User\\globalStorage\\wmerkens.vscode-circuitpython-v2\\bundle\\20261126\\adafruit-circuitpython-bundle-py-20261126\\lib"
     ],
     "circuitpython.board.version": null
 }

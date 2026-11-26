@@ -1,0 +1,146 @@
+./UTIL.py:5:15: W291 trailing whitespace
+./UTIL.py:7:1: F401 'msvcrt' imported but unused
+./UTIL.py:26:1: E302 expected 2 blank lines, found 1
+./UTIL.py:49:1: E305 expected 2 blank lines after class or function definition, found 1
+./UTIL.py:58:1: E302 expected 2 blank lines, found 1
+./UTIL.py:62:1: E302 expected 2 blank lines, found 1
+./UTIL.py:66:1: E302 expected 2 blank lines, found 1
+./UTIL.py:70:1: E302 expected 2 blank lines, found 1
+./UTIL.py:74:1: E302 expected 2 blank lines, found 1
+./UTIL.py:78:1: E305 expected 2 blank lines after class or function definition, found 1
+./UTIL.py:84:2: W292 no newline at end of file
+./bump_version.py:7:1: E302 expected 2 blank lines, found 1
+./bump_version.py:13:1: E305 expected 2 blank lines after class or function definition, found 1
+./bump_version.py:21:58: W292 no newline at end of file
+./corrupt.py:38:45: F541 f-string is missing placeholders
+./corrupt.py:59:1: E302 expected 2 blank lines, found 1
+./corrupt.py:99:1: E303 too many blank lines (3)
+./corrupt.py:114:1: E305 expected 2 blank lines after class or function definition, found 1
+./corrupt.py:115:13: W292 no newline at end of file
+./file_system.py:4:1: E266 too many leading '#' for block comment
+./file_system.py:5:12: E225 missing whitespace around operator
+./file_system.py:6:11: E231 missing whitespace after ':'
+./file_system.py:7:14: E231 missing whitespace after ':'
+./file_system.py:7:1001: E501 line too long (1786 > 1000 characters)
+./file_system.py:8:23: W291 trailing whitespace
+./file_system.py:11:12: E225 missing whitespace around operator
+./file_system.py:12:11: E231 missing whitespace after ':'
+./file_system.py:13:14: E231 missing whitespace after ':'
+./file_system.py:13:15: F541 f-string is missing placeholders
+./file_system.py:16:5: W291 trailing whitespace
+./file_system.py:17:1: E122 continuation line missing indentation or outdented
+./file_system.py:21:11: E231 missing whitespace after ':'
+./file_system.py:22:14: E231 missing whitespace after ':'
+./file_system.py:22:15: F541 f-string is missing placeholders
+./file_system.py:23:23: E261 at least two spaces before inline comment
+./file_system.py:28:11: E231 missing whitespace after ':'
+./file_system.py:29:16: F541 f-string is missing placeholders
+./file_system.py:35:11: E231 missing whitespace after ':'
+./file_system.py:36:14: E231 missing whitespace after ':'
+./file_system.py:36:15: F541 f-string is missing placeholders
+./file_system.py:44:15: E225 missing whitespace around operator
+./file_system.py:45:11: E231 missing whitespace after ':'
+./file_system.py:46:14: E231 missing whitespace after ':'
+./file_system.py:46:15: F541 f-string is missing placeholders
+./file_system.py:49:1: W293 blank line contains whitespace
+./file_system.py:55:11: E231 missing whitespace after ':'
+./file_system.py:56:14: E231 missing whitespace after ':'
+./file_system.py:56:15: F541 f-string is missing placeholders
+./file_system.py:62:5: E123 closing bracket does not match indentation of opening bracket's line
+./file_system.py:64:12: E225 missing whitespace around operator
+./file_system.py:65:11: E231 missing whitespace after ':'
+./file_system.py:66:14: E231 missing whitespace after ':'
+./file_system.py:66:15: F541 f-string is missing placeholders
+./file_system.py:71:1: E266 too many leading '#' for block comment
+./file_system.py:74:11: E231 missing whitespace after ':'
+./file_system.py:75:14: E231 missing whitespace after ':'
+./file_system.py:75:15: F541 f-string is missing placeholders
+./file_system.py:83:1: W293 blank line contains whitespace
+./file_system.py:87:5: W291 trailing whitespace
+./file_system.py:89:2: W292 no newline at end of file
+./folders.py:6:21: E231 missing whitespace after ':'
+./folders.py:18:26: E231 missing whitespace after ':'
+./folders.py:19:29: E231 missing whitespace after ':'
+./folders.py:24:15: E121 continuation line under-indented for hanging indent
+./folders.py:29:2: W292 no newline at end of file
+./main.py:1:1: E266 too many leading '#' for block comment
+./main.py:4:1: F401 'file_system' imported but unused
+./main.py:23:1: E302 expected 2 blank lines, found 1
+./main.py:24:3: E111 indentation is not a multiple of 4
+./main.py:29:3: E111 indentation is not a multiple of 4
+./main.py:30:3: E111 indentation is not a multiple of 4
+./main.py:31:3: E111 indentation is not a multiple of 4
+./main.py:33:3: E114 indentation is not a multiple of 4 (comment)
+./main.py:34:3: E111 indentation is not a multiple of 4
+./main.py:35:3: E111 indentation is not a multiple of 4
+./main.py:36:3: E111 indentation is not a multiple of 4
+./main.py:38:3: E111 indentation is not a multiple of 4
+./main.py:43:7: E111 indentation is not a multiple of 4
+./main.py:45:7: E111 indentation is not a multiple of 4
+./main.py:67:3: E111 indentation is not a multiple of 4
+./main.py:69:1: E266 too many leading '#' for block comment
+./main.py:69:12: W291 trailing whitespace
+./main.py:70:1: E305 expected 2 blank lines after class or function definition, found 1
+./main.py:78:1: E266 too many leading '#' for block comment
+./main.py:79:1: E302 expected 2 blank lines, found 1
+./main.py:80:3: E111 indentation is not a multiple of 4
+./main.py:81:3: E111 indentation is not a multiple of 4
+./main.py:82:3: E111 indentation is not a multiple of 4
+./main.py:83:9: E117 over-indented
+./main.py:85:3: E111 indentation is not a multiple of 4
+./main.py:86:9: E117 over-indented
+./main.py:90:1: E302 expected 2 blank lines, found 1
+./main.py:91:3: E111 indentation is not a multiple of 4
+./main.py:92:3: E111 indentation is not a multiple of 4
+./main.py:93:3: E111 indentation is not a multiple of 4
+./main.py:94:7: E111 indentation is not a multiple of 4
+./main.py:95:3: E111 indentation is not a multiple of 4
+./main.py:96:3: E111 indentation is not a multiple of 4
+./main.py:99:3: E111 indentation is not a multiple of 4
+./main.py:101:1: E302 expected 2 blank lines, found 1
+./main.py:102:3: E111 indentation is not a multiple of 4
+./main.py:103:3: E111 indentation is not a multiple of 4
+./main.py:104:7: E111 indentation is not a multiple of 4
+./main.py:107:1: E305 expected 2 blank lines after class or function definition, found 1
+./main.py:121:7: E231 missing whitespace after ','
+./main.py:121:9: E231 missing whitespace after ','
+./main.py:122:23: W291 trailing whitespace
+./main.py:126:22: W291 trailing whitespace
+./main.py:128:3: W291 trailing whitespace
+./main.py:137:1: E266 too many leading '#' for block comment
+./main.py:143:1: E266 too many leading '#' for block comment
+./main.py:144:1: E302 expected 2 blank lines, found 1
+./main.py:145:3: E111 indentation is not a multiple of 4
+./main.py:146:3: E111 indentation is not a multiple of 4
+./main.py:150:7: E121 continuation line under-indented for hanging indent
+./main.py:177:1: E302 expected 2 blank lines, found 1
+./main.py:182:1: E266 too many leading '#' for block comment
+./main.py:202:1: E302 expected 2 blank lines, found 1
+./main.py:218:1: E302 expected 2 blank lines, found 1
+./main.py:222:11: F541 f-string is missing placeholders
+./main.py:227:49: W291 trailing whitespace
+./main.py:230:1: E302 expected 2 blank lines, found 1
+./main.py:239:18: E225 missing whitespace around operator
+./main.py:247:1: E302 expected 2 blank lines, found 1
+./main.py:267:90: W291 trailing whitespace
+./main.py:272:1: E302 expected 2 blank lines, found 1
+./main.py:284:43: W291 trailing whitespace
+./main.py:288:36: W291 trailing whitespace
+./main.py:298:1: W293 blank line contains whitespace
+./main.py:305:51: W291 trailing whitespace
+./main.py:308:81: W291 trailing whitespace
+./main.py:327:1: E266 too many leading '#' for block comment
+./main.py:329:1: E302 expected 2 blank lines, found 1
+./main.py:338:25: W291 trailing whitespace
+./main.py:341:25: W291 trailing whitespace
+./main.py:354:16: F541 f-string is missing placeholders
+./main.py:356:16: F541 f-string is missing placeholders
+./main.py:356:74: E231 missing whitespace after ','
+./main.py:368:1: E305 expected 2 blank lines after class or function definition, found 1
+./main.py:399:1: E266 too many leading '#' for block comment
+./main.py:406:1: W293 blank line contains whitespace
+./main.py:410:1: W293 blank line contains whitespace
+./main.py:416:1: W293 blank line contains whitespace
+./main.py:424:25: F541 f-string is missing placeholders
+./main.py:426:40: W291 trailing whitespace
+./main.py:439:37: W292 no newline at end of file
