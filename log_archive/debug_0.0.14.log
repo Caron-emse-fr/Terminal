@@ -1,0 +1,49 @@
+=== Nouveau fichier debug.log créé pour la version 0.0.14 ===
+2026-11-26 10:36:56 - [v0.0.14] - [INFO] - ==================================================
+2026-11-26 10:36:56 - [v0.0.14] - [INFO] - NOUVELLE SESSION - COEUS Terminal v0.0.14 (DEV_MODE=True)
+2026-11-26 10:36:56 - [v0.0.14] - [INFO] - ==================================================
+2026-11-26 10:37:39 - [v0.0.14] - [INFO] - Commande 'ls' exécutée.
+2026-11-26 10:37:42 - [v0.0.14] - [INFO] - Commande 'cd' exécutée avec les arguments : ['Secret']
+2026-11-26 10:37:42 - [v0.0.14] - [DEBUG] - Changement de répertoire vers : C:\Users\Damian\Secret
+2026-11-26 10:37:45 - [v0.0.14] - [INFO] - Commande 'ls' exécutée.
+2026-11-26 10:37:49 - [v0.0.14] - [INFO] - Commande 'read' exécutée avec les arguments : ['secrets.txt']
+2026-11-26 10:37:52 - [v0.0.14] - [WARNING] - Mot de passe incorrect pour le fichier 'secrets.txt', mot de passe entré : test.
+2026-11-26 10:37:54 - [v0.0.14] - [INFO] - Commande 'cd' exécutée avec les arguments : ['..']
+2026-11-26 10:37:56 - [v0.0.14] - [INFO] - Commande 'quit' exécutée.
+2026-11-26 10:39:27 - [v0.0.14] - [INFO] - ==================================================
+2026-11-26 10:39:27 - [v0.0.14] - [INFO] - NOUVELLE SESSION - COEUS Terminal v0.0.14 (DEV_MODE=True)
+2026-11-26 10:39:27 - [v0.0.14] - [INFO] - ==================================================
+2026-11-26 10:39:33 - [v0.0.14] - [INFO] - Commande 'cd' exécutée avec les arguments : ['Secrets']
+2026-11-26 10:39:34 - [v0.0.14] - [INFO] - Commande 'cd' exécutée avec les arguments : ['Secret']
+2026-11-26 10:39:34 - [v0.0.14] - [DEBUG] - Changement de répertoire vers : C:\Users\Damian\Secret
+2026-11-26 10:39:58 - [v0.0.14] - [INFO] - Commande 'cd' exécutée avec les arguments : ['..']
+2026-11-26 10:39:58 - [v0.0.14] - [DEBUG] - Changement de répertoire vers : C:\Users\Damian
+2026-11-26 10:40:02 - [v0.0.14] - [INFO] - Commande 'read' exécutée avec les arguments : ['coeus.jpg']
+2026-11-26 10:40:05 - [v0.0.14] - [INFO] - Commande 'ls' exécutée.
+2026-11-26 10:40:08 - [v0.0.14] - [INFO] - Commande 'help' exécutée.
+2026-11-26 10:40:12 - [v0.0.14] - [INFO] - Commande 'quit' exécutée.
+2026-11-26 10:42:40 - [v0.0.14] - [INFO] - ==================================================
+2026-11-26 10:42:40 - [v0.0.14] - [INFO] - NOUVELLE SESSION - COEUS Terminal v0.0.14 (DEV_MODE=True)
+2026-11-26 10:42:40 - [v0.0.14] - [INFO] - ==================================================
+2026-11-26 10:42:45 - [v0.0.14] - [INFO] - Commande 'cd' exécutée avec les arguments : []
+2026-11-26 10:42:48 - [v0.0.14] - [INFO] - Commande 'cd' exécutée avec les arguments : ['Secrets']
+2026-11-26 10:42:48 - [v0.0.14] - [WARNING] - Commande 'cd' échouée : le chemin 'Secrets' est introuvable dans C:\Users\Damian
+2026-11-26 10:42:50 - [v0.0.14] - [INFO] - Commande 'cd' exécutée avec les arguments : ['Secret']
+2026-11-26 10:42:50 - [v0.0.14] - [DEBUG] - Changement de répertoire vers : C:\Users\Damian\Secret
+2026-11-26 10:42:55 - [v0.0.14] - [INFO] - Commande 'read' exécutée avec les arguments : ['secrets.txt']
+2026-11-26 10:42:58 - [v0.0.14] - [WARNING] - Mot de passe incorrect pour le fichier 'secrets.txt', mot de passe entré : oui.
+2026-11-26 10:43:06 - [v0.0.14] - [INFO] - Commande 'cd' exécutée avec les arguments : ['..']
+2026-11-26 10:43:06 - [v0.0.14] - [DEBUG] - Changement de répertoire vers : C:\Users\Damian
+2026-11-26 10:43:07 - [v0.0.14] - [INFO] - Commande 'ls' exécutée.
+2026-11-26 10:43:12 - [v0.0.14] - [INFO] - Commande 'read' exécutée avec les arguments : ['readme.md']
+2026-11-26 10:43:29 - [v0.0.14] - [INFO] - Commande 'quit' exécutée.
+2026-11-26 10:43:31 - [v0.0.14] - [DEBUG] - Sortie du terminal annulée par l'utilisateur.
+2026-11-26 10:43:32 - [v0.0.14] - [INFO] - Commande 'quit' exécutée.
+2026-11-26 10:43:33 - [v0.0.14] - [DEBUG] - Sortie du terminal par l'utilisateur.
+2026-11-26 10:55:33 - [v0.0.14] - [INFO] - ==================================================
+2026-11-26 10:55:33 - [v0.0.14] - [INFO] - NOUVELLE SESSION - COEUS Terminal v0.0.14 - DEV MODE ACTIVÉ
+2026-11-26 10:55:33 - [v0.0.14] - [INFO] - NOUVELLE SESSION - COEUS Terminal v0.0.14
+2026-11-26 10:55:33 - [v0.0.14] - [INFO] - ==================================================
+2026-11-26 10:55:34 - [v0.0.14] - [WARNING] - Commande inconnue : 'c:\python314\python.exe'
+2026-11-26 10:55:41 - [v0.0.14] - [INFO] - Commande 'quit' exécutée.
+2026-11-26 10:55:41 - [v0.0.14] - [DEBUG] - Sortie du terminal par l'utilisateur.

@@ -16,7 +16,7 @@ JAUNE_FONCE = "\033[33m"
 
 # =====================
 
-APP_VERSION = "0.0.14"
+APP_VERSION = "0.0.15"
 
 DEV_MODE = True
 

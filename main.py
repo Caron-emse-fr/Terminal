@@ -406,11 +406,11 @@ ascii_art = rf"""{VERT}
 
 DEV_MODE = UTIL.DEV_MODE
 
-saisie = ""
-UTIL.log_demarrage(DEV_MODE)
-
 
 def main():
+    saisie = ""
+    UTIL.log_demarrage(DEV_MODE)
+
     if not DEV_MODE:
         terminal_formating(ascii_art)
     else:
