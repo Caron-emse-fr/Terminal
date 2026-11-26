@@ -24,35 +24,37 @@ python -m pip install -r requirements.txt
 python main.py
 ```
 
-Le système de fichiers exploré est défini dans le code et n’est pas enregistré
-comme des fichiers sur le disque. Les journaux d’exécution, eux, sont écrits
-dans `debug.log`.
+Le mode développeur est activé dans la configuration actuelle. Il affiche la version de l’application au démarrage et le détail des erreurs dans le terminal. La version de l’application (`0.0.22`) est distincte de la version fictive du noyau affichée dans le jeu (`3.1`).
+
+## Tests
+
+Pour lancer les tests de navigation et de lecture :
+
+```powershell
+python -m pytest
+```
 
 ## Structure du projet
 
 ```text
 .
-├── main.py                 # Point d’entrée, interface et commandes
+├── main.py                 # Interface, commandes et boucle principale
 ├── folders.py              # Arborescence du système de fichiers virtuel
-├── file_system.py          # Contenu des fichiers virtuels
-├── UTIL.py                 # Configuration, couleurs et journalisation
-├── corrupt.py              # Événement associé à Asteria
-├── bump_version.py         # Incrémentation de la version de l’application
+├── file_system.py          # Contenu et propriétés des fichiers virtuels
+├── UTIL.py                 # Configuration, couleurs, journaux et événements
+├── corrupt.py              # Événement déclenché dans le dossier Asteria
+├── bump_version.py         # Outil d’incrémentation de version
 ├── tests/
 │   └── test_terminal.py    # Tests de navigation et de lecture
-├── log_archive/            # Archives des anciens journaux
-├── lib/                    # Ressources complémentaires
-├── requirements.txt        # Dépendances Python
-└── LICENSE
-```
-
-Pour exécuter les tests :
-
-```bash
-python -m pytest
+├── log_archive/            # Archives de journaux
+├── docs/
+│   ├── tutorials/          # Tutoriel utilisateur
+│   └── reference/          # Documentation de référence générée
+├── requirements.txt        # Dépendances Python épinglées
+└── LICENSE                 # Licence MIT
 ```
 
 ## Documentation et tutoriel
 
-- Consultez le [tutoriel pas-à-pas](docs/tutorials/tutoriel_coeus_terminal.md) pour prendre en main le terminal.
-- Ce projet est distribué sous licence [MIT](LICENSE).
+- [Tutoriel pas-à-pas](docs/tutorials/tutoriel_coeus_terminal.md)
+- [Licence MIT](LICENSE)
