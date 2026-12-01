@@ -24,7 +24,7 @@ python -m pip install -r requirements.txt
 python main.py
 ```
 
-Le mode développeur est activé dans la configuration actuelle. Il affiche la version de l’application au démarrage et le détail des erreurs dans le terminal. La version de l’application (`0.0.22`) est distincte de la version fictive du noyau affichée dans le jeu (`3.1`).
+Le mode développeur est activé dans la configuration actuelle. Il affiche la version de l’application au démarrage et le détail des erreurs dans le terminal. La version de l’application est distincte de la version fictive du noyau affichée dans le jeu.
 
 ## Tests
 
