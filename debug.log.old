@@ -1,0 +1,18 @@
+2026-12-01 17:49:52 - [v0.0.23] - [INFO] - === Nouveau fichier debug.log créé pour la version 0.0.23 ===
+2026-12-01 17:49:53 - [v0.0.23] - [INFO] - ==================================================
+2026-12-01 17:49:53 - [v0.0.23] - [INFO] - NOUVELLE SESSION - COEUS Terminal v0.0.23
+2026-12-01 17:49:53 - [v0.0.23] - [INFO] - ==================================================
+2026-12-01 17:50:31 - [v0.0.23] - [INFO] - Commande 'help' exécutée.
+2026-12-01 17:50:35 - [v0.0.23] - [INFO] - Commande 'ls' exécutée.
+2026-12-01 17:50:39 - [v0.0.23] - [INFO] - Commande 'cd' exécutée avec les arguments : ['..']
+2026-12-01 17:50:40 - [v0.0.23] - [INFO] - Commande 'ls' exécutée.
+2026-12-01 17:50:43 - [v0.0.23] - [INFO] - Commande 'cd' exécutée avec les arguments : ['invite']
+2026-12-01 17:50:44 - [v0.0.23] - [INFO] - Commande 'ls' exécutée.
+2026-12-01 17:50:47 - [v0.0.23] - [INFO] - Commande 'read' exécutée avec les arguments : ['welcome.txt']
+2026-12-01 17:50:51 - [v0.0.23] - [INFO] - Commande 'ls' exécutée.
+2026-12-01 17:50:55 - [v0.0.23] - [INFO] - Commande 'read' exécutée avec les arguments : ['log-inside.txt']
+2026-12-01 17:51:12 - [v0.0.23] - [INFO] - Commande 'cd' exécutée avec les arguments : ['..']
+2026-12-01 17:51:13 - [v0.0.23] - [INFO] - Commande 'ls' exécutée.
+2026-12-01 17:51:15 - [v0.0.23] - [INFO] - Commande 'cd' exécutée avec les arguments : ['..']
+2026-12-01 17:51:15 - [v0.0.23] - [INFO] - Commande 'ls' exécutée.
+2026-12-01 17:51:18 - [v0.0.23] - [INFO] - Commande 'quit' exécutée.

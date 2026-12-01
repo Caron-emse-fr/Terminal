@@ -19,9 +19,9 @@ JAUNE_FONCE = "\033[33m"
 
 # =====================
 
-APP_VERSION = "0.0.22"
+APP_VERSION = "0.1.0"
 
-DEV_MODE = True
+DEV_MODE = False
 
 ARCHIVE_DIR = "log_archive"
 LOG_FILE = "debug.log"
@@ -158,7 +158,8 @@ def log_demarrage(dev_mode):
     logging.info(separateur)
     if dev_mode:
         logging.info(f"NOUVELLE SESSION - COEUS Terminal v{APP_VERSION} - DEV MODE ACTIVÉ")
-    logging.info(f"NOUVELLE SESSION - COEUS Terminal v{APP_VERSION}")
+    else:
+        logging.info(f"NOUVELLE SESSION - COEUS Terminal v{APP_VERSION}")
     logging.info(separateur)
 
 
